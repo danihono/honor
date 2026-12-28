@@ -1,17 +1,16 @@
 /* HONOR — hero. Dois relógios:
-   1. abertura (tempo): preto → três closes com um risco de luz → a linha contorna a logo → acende
+   1. abertura (tempo): preto → piscadas → a linha contorna a logo na parede → preenche → começa
    2. scroll: um movimento só de câmera; a logo enche de laranja e a câmera mergulha nela */
-import { T, clamp, ss, mix, FLOOR, mark, at, geo, tubeGeo, VERT, BASE, dual, pair, Streaks } from "./motor.js";
+import { T, clamp, ss, mix, FLOOR, mark, at, geo, tubeGeo, VERT, BASE, dual, pair, loadImage } from "./motor.js";
 
-/* ---------- tempos da abertura, em segundos ---------- */
-const CUTS = [
-  /* t0,  t1,   câmera de → até,                         alvo,              risco de → até */
-  { a: .9,  b: 1.75, p: [[1.5, -.75, 1.0], [1.35, -.2, 1.15]],  l: [.75, -.55, .2], u: [.02, .36] },
-  { a: 1.95, b: 2.65, p: [[-.1, 1.75, 1.2], [-.5, 1.5, 1.3]],    l: [.3, .8, .2],    u: [.3, .68] },
-  { a: 2.8, b: 3.3, p: [[-1.7, -.75, 1.1], [-1.45, -.95, 1.0]], l: [-.6, -.3, .2],  u: [.55, .9] },
+/* ---------- tempos da abertura, em segundos ----------
+   preto → piscadas de um neon tentando ligar → a linha contorna a logo na parede → preenche → vira a hero */
+const PISCA = [ /* início, fim, força, até onde do contorno */
+  [.75, .84, .55, .16], [1.2, 1.27, .8, .3], [1.31, 1.44, .5, .3], [1.75, 1.9, .16, 1.01],
 ];
-export const DRAW0 = 3.75, DRAW1 = 7.35, DONE = DRAW1 + .75;
-
+const DRAW0 = 2.3, DRAW1 = 5.1, CHEIO0 = 5.45, CHEIO1 = 6.55;
+export const INICIO = 7;            /* a parede some, a logo gira pro lado e o texto entra */
+const VOLTA = .32;                  /* o contorno começa no alto da logo e desce pela diagonal */
 
 export function Hero(m) {
   const { N, P, NO } = mark, uS = { value: 1 };
@@ -36,10 +35,10 @@ export function Hero(m) {
   const NL = 28, lights = Array.from({ length: NL }, () => new T.Vector4());
   const U = {
     uT: { value: 0 }, uHead: { value: 0 }, uTail: { value: 0 }, uPow: { value: 0 }, uHot: { value: 0 }, uPulse: { value: -1 },
-    uL: { value: lights }, uSweep: { value: -2 }, uSweepI: { value: 0 }, uFill: { value: 0 }, uFlash: { value: 0 }, uCam: { value: new T.Vector3() }, uFloor: { value: FLOOR },
+    uL: { value: lights }, uSweep: { value: -2 }, uSweepI: { value: 0 }, uFill: { value: 0 }, uFlash: { value: 0 }, uCam: { value: new T.Vector3() }, uFloor: { value: FLOOR }, uChao: { value: 1 },
   };
   const VARS = /* glsl */`
-    uniform float uT,uHead,uTail,uPow,uHot,uPulse,uSweep,uSweepI,uFill,uFlash; uniform vec4 uL[${NL}];`;
+    uniform float uT,uHead,uTail,uPow,uHot,uPulse,uSweep,uSweepI,uFill,uFlash,uChao; uniform vec4 uL[${NL}];`;
 
   /* pintura preta: quase nada de cor, só reflexo das faixas de luz e do neon */
   const bodyMat = dual(VARS + /* glsl */`
@@ -53,32 +52,32 @@ export function Hero(m) {
       vec3 dif=vec3(0.),spe=vec3(0.);
       for(int i=0;i<${NL};i++){ vec3 L=uL[i].xyz-vW; float d2=dot(L,L); vec3 l=L*inversesqrt(d2+1e-5); float I=uL[i].w;
         dif+=I*max(dot(N,l)*.8+.2,0.)/(d2*3.+.05); vec3 h=normalize(l+V); spe+=I*pow(max(dot(N,h),0.),90.)/(d2*2.+.04); }
-      vec3 c=vec3(.0012)*uPow+env*(fr*2.+.06)+NEON*(dif*.0032+spe*.04)+NEON*fr*uPow*.05;
+      vec3 c=vec3(.0012)*uPow+env*(fr*2.+.06)+NEON*(dif*.0032+spe*.04)+NEON*fr*uPow*.05; c*=mix(.45,1.,uChao);
       /* laranja derretido subindo */
       float y=vW.y+sin(vW.x*5.+uT*1.3)*.035+sin(vW.x*11.-uT*1.9+vW.z*6.)*.018, lv=mix(-1.45,1.45,uFill);
       float m=smoothstep(lv+.012,lv-.012,y);
       vec3 hot=vec3(1.,.062,.008)*(.3+.75*max(N.z,0.)+.35*max(N.y,0.))+NEON*fr*.5+vec3(1.,.6,.4)*strip(a,uSweep,.16)*uSweepI*.22;
       c=mix(c,hot,m)+NEON*3.5*exp(-abs(y-lv)*34.)*step(.001,uFill)*step(uFill,.995);
       c+=NEON*uFlash*.05;
-      gl_FragColor=vec4(c*mirror(),1.); }`, U);
+      gl_FragColor=vec4(c*mirror()*(uMir>.5?uChao:1.),1.); }`, U);
 
   /* o neon */
   const neon = VARS + /* glsl */`
     uniform float uDim;
     void main(){
-      float u=vU.x, on=smoothstep(uHead+.0015,uHead-.0015,u)*smoothstep(uTail-.002,uTail+.06*step(.001,uTail),u);
+      float u=fract(vU.x-0.32), on=smoothstep(uHead+.0015,uHead-.0015,u)*smoothstep(uTail-.002,uTail+.06*step(.001,uTail),u);
       float d=max(uHead-u,0.), head=exp(-d*26.)*uHot;
       float pd=abs(fract(u-uPulse+.5)-.5), pulse=exp(-pd*pd*900.)*step(0.,uPulse);
       float f=max(dot(normalize(vN),normalize(uCam-vW)),0.);
       float hum=.94+.06*sin(uT*47.+u*20.)*sin(uT*3.1);
       vec3 c=mix(NEON*1.6,vec3(1.,.2,.05)*3.2,pow(f,4.))*uPow*hum;
       c+=vec3(1.,.17,.03)*(head*6.+pulse*3.*uPow)+vec3(1.,.6,.35)*exp(-d*110.)*uHot*5.;
-      gl_FragColor=vec4(c*on*uDim*mirror(),1.); }`;
+      gl_FragColor=vec4(c*on*uDim*mirror()*(uMir>.5?uChao:1.),1.); }`;
   const frontMat = dual(neon, U), backMat = dual(neon, U);
   frontMat.forEach(m => m.uniforms.uDim = { value: 1 }); const backDim = { value: 0 }; backMat.forEach(m => m.uniforms.uDim = backDim);
 
-  const scene = new T.Scene(), logo = new T.Group(), bg = bodyGeo(), tf = tubeGeo(.017, DZ - .012), tb = tubeGeo(.012, -DZ + .012);
-  for (const [g, mt] of [[bg, bodyMat], [tf, frontMat], [tb, backMat]]) pair(g, mt, logo);
+  const reflexo = [], scene = new T.Scene(), logo = new T.Group(), bg = bodyGeo(), tf = tubeGeo(.017, DZ - .012), tb = tubeGeo(.012, -DZ + .012);
+  for (const [g, mt] of [[bg, bodyMat], [tf, frontMat], [tb, backMat]]) reflexo.push(pair(g, mt, logo)[0]);
   scene.add(logo);
 
   /* chão molhado: soma a luz do neon por cima do reflexo */
@@ -88,9 +87,26 @@ export function Hero(m) {
       void main(){ float s=0.; for(int i=0;i<${NL};i++){ vec3 L=uL[i].xyz-vW; float d2=dot(L,L); s+=uL[i].w*L.y/(d2*sqrt(d2)+.05); }
         float g=.55+.6*vno(vW.xz*vec2(3.,9.))+.3*vno(vW.xz*40.); float r=length(vW.xz);
         float ring=exp(-pow((r-(1.-uFlash)*7.)*2.2,2.))*uFlash;
-        gl_FragColor=vec4(NEON*(s*.0075*g+ring*.7*g)*smoothstep(9.,1.5,r),1.); }`,
+        gl_FragColor=vec4(NEON*(s*.0075*g+ring*.7*g)*smoothstep(9.,1.5,r)*uChao,1.); }`,
   }));
   floor.position.y = FLOOR; floor.renderOrder = 2; scene.add(floor);
+
+  /* parede de reboco da abertura: o relevo vem de assets/tela/parede.webp, a luz vem do próprio neon */
+  const PW = { uMap: { value: null }, uWall: { value: 0 }, uAmb: { value: 0 } };
+  const parede = new T.Mesh(new T.PlaneGeometry(10.6, 5.96), new T.ShaderMaterial({ uniforms: { ...U, ...PW, uMir: { value: 0 } }, vertexShader: VERT, fragmentShader: BASE + VARS + /* glsl */`
+      uniform sampler2D uMap; uniform float uWall,uAmb;
+      void main(){
+        vec2 px=vec2(1./1280.,1./720.)*1.5; float h=texture2D(uMap,vU).r-.5;
+        vec2 g=vec2(texture2D(uMap,vU+vec2(px.x,0.)).r-texture2D(uMap,vU-vec2(px.x,0.)).r, texture2D(uMap,vU+vec2(0.,px.y)).r-texture2D(uMap,vU-vec2(0.,px.y)).r);
+        vec3 N=normalize(vec3(-g*2.6,1.)); float s=0.;
+        for(int i=0;i<${NL};i++){ vec3 L=vec3(uL[i].xy-vW.xy,.2); float d2=dot(L,L); s+=uL[i].w*max(dot(N,L*inversesqrt(d2)),0.)/(d2*(1.+d2*1.2)+.03); }
+        float tex=clamp(.72+h*4.2,.05,3.), r=length((vU-.5)*vec2(8.5,6.));
+        vec3 c=NEON*s*.021*tex;
+        float topo=max(dot(N,normalize(vec3(-.35,.8,.5))),0.);
+        c+=vec3(.023,.015,.012)*topo*tex*uAmb*smoothstep(4.6,.6,r);
+        gl_FragColor=vec4(c*uWall*smoothstep(.5,.24,abs(vU.x-.5))*smoothstep(.5,.24,abs(vU.y-.5)),0.); }` }));
+  parede.position.z = -DZ - .02; parede.visible = false; scene.add(parede);
+  let pronta = false; loadImage("assets/tela/parede.webp").then(im => { const t = new T.Texture(im); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = 8; t.needsUpdate = true; m.R.initTexture(t); PW.uMap.value = t; pronta = true; }).catch(() => { pronta = true; });
 
   /* faíscas e brasas */
   const NS = 340, sp = new Float32Array(NS * 3), sa = new Float32Array(NS), sv = [], sg = new T.BufferGeometry();
@@ -114,7 +130,6 @@ export function Hero(m) {
     sg.attributes.position.needsUpdate = sg.attributes.a.needsUpdate = true;
   }
 
-  const streaks = Streaks(26, 14); scene.add(streaks);
   const cam = new T.PerspectiveCamera(30, 1, .02, 60);
 
   /* ---------- scroll: chaves da câmera (órbita em volta de um alvo) ---------- */
@@ -134,56 +149,58 @@ export function Hero(m) {
       const s0 = d0 * d > 0 ? 2 * d0 * d / (d0 + d) : 0, s1 = d1 * d > 0 ? 2 * d1 * d / (d1 + d) : 0, t2 = t * t, t3 = t2 * t;
       return (2 * t3 - 3 * t2 + 1) * v + (t3 - 2 * t2 + t) * h * s0 + (-2 * t3 + 3 * t2) * b[k] + (t3 - t2) * h * s1; }); };
 
-  let time = 0, burst = false, sweepT = 9, smx = 0, smy = 0;
+  let time = 0, burst = false, sweepT = 9, espera = 0, smx = 0, smy = 0;
   const cp = new T.Vector3(), ct = new T.Vector3(), look = {};
   const h = { scene, cam, look, clock: 0, drag: 0, dv: 0, grab: null, mx: 0, my: 0,
-    skip() { if (h.clock < DRAW1 - .02) h.clock = DRAW1 - .02; },
-    replay() { h.clock = 0; burst = false; },
+    skip() { if (h.clock < INICIO - .02) h.clock = INICIO - .02; },
+    replay() { h.clock = 0; burst = false; espera = 0; },
     update(dt, p) {
-    const W = m.W, H = m.H; h.clock += dt; time += dt; U.uT.value = time; uS.value = 16 * m.d * H / 800;
+    const W = m.W, H = m.H;
+    if (!pronta && h.clock < .7 && h.clock + dt >= .7 && espera < 2.5) espera += dt; else h.clock += dt;          /* preto = carregando */
+    time += dt; U.uT.value = time; uS.value = 16 * m.d * H / 800;
     smx += (h.mx - smx) * (1 - Math.exp(-dt * 4)); smy += (h.my - smy) * (1 - Math.exp(-dt * 4));
     if (!h.grab) { h.drag += h.dv * dt; h.dv *= Math.exp(-dt * 2.5); h.drag *= Math.exp(-dt * .9); }
     const drag = h.drag;
 
     const wide = W / H > 1, base = wide ? 7.3 : Math.max(7.4, 5.9 / (W / H)), t = h.clock;
-    const cut = CUTS.find(c => t >= c.a && t < c.b);
-    let gain = 1, head = 1, tail = 0, pow = 1, hot = 0, sweep = -3, sweepI = 0, streak = 0, flash = 0, side = 0, rot, fill = 0;
-
-    if (t < DRAW0) {                                   /* preto + closes */
-      gain = 0; rot = 0;
-      if (cut) { const k = (t - cut.a) / (cut.b - cut.a);
-        gain = ss(0, .08, k) * ss(1, .86, k); hot = 1; pow = .75; head = mix(cut.u[0], cut.u[1], k); tail = Math.max(.001, head - .13);
-        sweep = mix(-1.3, 1.3, k); sweepI = 1; streak = cut === CUTS[2] ? .9 : .35;
-        cp.set(...cut.p[0]).lerp(ct.set(...cut.p[1]), k); ct.set(...cut.l);
-        if (!wide) cp.sub(ct).multiplyScalar(1.45).add(ct); }
-      if (cut && Math.random() < dt * 60) spit(head, 1, .9);
-    } else {
-      const d = clamp((t - DRAW0) / (DRAW1 - DRAW0)), after = t - DRAW1;
-      head = d < 1 ? .004 + .996 * (d * .35 + .65 * ss(0, 1, d)) : 1.01;
-      hot = d < 1 ? 1 : Math.exp(-after * 5); pow = .62;
-      if (d < 1 && d > .01) { if (Math.random() < dt * 70) spit(head, 1, 1); }
-      if (after >= 0) { if (!burst) { burst = true; sweepT = 0; for (let i = 0; i < 90; i++) spit(Math.random(), 1, 1.7); }
-        /* pisca feito letreiro ligando e firma */
-        const f = after < .06 ? 1.7 : after < .13 ? .12 : after < .2 ? 1.3 : after < .29 ? .25 : 1; pow = after < .29 ? f : mix(1.5, 1, ss(.29, 1.2, after)); flash = Math.exp(-after * 1.9); }
+    let gain = t < .6 ? 0 : 1, head = 0, tail = 0, pow = 0, hot = 0, sweep = -3, sweepI = 0, flash = 0, side = 0, rot, fill = 0;
+    const d = clamp((t - DRAW0) / (DRAW1 - DRAW0)), fechou = t - DRAW1, after = t - INICIO;
+    {
+      if (t < DRAW0) {                                 /* o neon tenta ligar e falha */
+        const b = PISCA.find(c => t >= c[0] && t < c[1]);
+        if (b) { const k = (t - b[0]) / (b[1] - b[0]); pow = b[2] * (1 - k * k * .7); head = b[3]; tail = b[3] > 1 ? 0 : .001; if (Math.random() < dt * 40) spit(Math.random() * b[3] + VOLTA, 2, .7); }
+      } else {                                         /* agora pega: contorna a logo inteira */
+        head = d < 1 ? .004 + .996 * (d * .35 + .65 * ss(0, 1, d)) : 1.01;
+        hot = d < 1 ? 1 : Math.exp(-fechou * 5); pow = .62;
+        if (d < 1 && d > .01 && Math.random() < dt * 70) spit(head + VOLTA, 1, 1);
+      }
+      if (fechou >= 0) { if (!burst) { burst = true; sweepT = 0; for (let i = 0; i < 90; i++) spit(Math.random(), 1, 1.7); }
+        pow = mix(1.45, 1, ss(0, 1.1, fechou)); flash = Math.exp(-fechou * 1.9) * .22; }
+      const cheio = ss(CHEIO0, CHEIO1, t);
       const k = key(p), set = ss(.15, 1.9, after), idle = Math.sin(time * .5) * .04;
-      side = k[7] * set; fill = k[8];
+      side = k[7] * set;
+      /* cheia de laranja na parede; ao virar pro 3D o laranja escorre e sobra o neon, que o scroll enche de novo */
+      fill = Math.max(k[8], cheio * (1 - ss(.15, 1.7, after)));
       rot = mix(0, k[6], set) + idle * set * (1 - ss(.8, .95, p)) + (smx * .22 + drag) * set * (1 - ss(.82, .95, p));
-      const dist = base * k[3] * mix(mix(.98, 1.1, d), 1, set), an = k[1], el = k[2] + smy * .08 * set * (1 - ss(.82, .95, p));
+      const dist = base * k[3] * mix(mix(1.02, 1.12, ss(DRAW0, INICIO, t)), 1, set), an = k[1], el = k[2] + smy * .08 * set * (1 - ss(.82, .95, p));
       ct.set(k[4], k[5], 0); cp.set(Math.sin(an) * Math.cos(el), Math.sin(el), Math.cos(an) * Math.cos(el)).multiplyScalar(dist); cp.x += k[4]; cp.y += k[5];
       cp.y = Math.max(cp.y, FLOOR + .12);
       /* faixa de luz varrendo a pintura: ao acender, de tempos em tempos e com o scroll */
       sweepT += dt; if (sweepT > 6.5) sweepT = 0;
-      sweep = p > .03 ? Math.sin(p * 17) * .9 : mix(-1.6, 1.6, sweepT / 2.4); sweepI = after > 0 ? .55 : 0;
+      sweep = p > .03 ? Math.sin(p * 17) * .9 : mix(-1.6, 1.6, sweepT / 2.4); sweepI = fechou > 0 ? .55 : 0;
       if (after >= 0 && Math.random() < dt * .5) spit(Math.random(), 7, .7);
     }
 
-    backDim.value = cut ? .4 : .5 * ss(.3, 1.4, t - DRAW1); logo.rotation.y = rot; logo.updateMatrixWorld();
+    const muro = 1 - ss(0, 1.1, after), chao = ss(.5, 1.7, after);
+    parede.scale.setScalar(wide ? Math.max(1, W / H / 1.75) : 1.75); parede.visible = muro > .001 && !!PW.uMap.value; PW.uWall.value = muro; PW.uAmb.value = ss(CHEIO0, CHEIO1 + .3, t);
+    U.uChao.value = chao; floor.visible = chao > .001; for (const o of reflexo) o.visible = chao > .001;
+    backDim.value = .5 * ss(.3, 1.4, after); logo.rotation.y = rot; logo.updateMatrixWorld();
     cam.position.copy(cp); cam.lookAt(ct); m.frame(cam, 30, wide ? .215 * side : 0, wide ? 0 : .235 * side);
     U.uCam.value.copy(cam.position); U.uHead.value = head; U.uTail.value = tail; U.uPow.value = pow; U.uHot.value = hot; U.uFlash.value = flash; U.uFill.value = fill;
-    U.uSweep.value = sweep; U.uSweepI.value = sweepI; U.uPulse.value = t > DONE + .8 ? (time * .16) % 1 : -1;
-    for (let i = 0; i < NL; i++) { const u = (i + .5) / NL, a = at(u); lights[i].set(a.x, a.y, DZ, 1).applyMatrix4(logo.matrixWorld);
+    U.uSweep.value = sweep; U.uSweepI.value = sweepI; U.uPulse.value = after > 1.5 ? (time * .16) % 1 : -1;
+    for (let i = 0; i < NL; i++) { const u = (i + .5) / NL, a = at(u + VOLTA); lights[i].set(a.x, a.y, DZ, 1).applyMatrix4(logo.matrixWorld);
       const e = 1 / NL; lights[i].w = clamp((head - u) / e + .5) * clamp((u - tail) / e + .5) * pow + hot * 5 * Math.exp(-Math.pow((u - head) / e, 2)); }
-    stepSparks(dt, t > DRAW0 ? 1 : 0); streaks.step(time * 26, streak, (r, o) => [o - 7, r.a * 3.6 - 1.2, r.b * 3 - 2.2]);
+    stepSparks(dt, ss(DRAW1, INICIO + 1, t));
     look.gain = gain; look.flash = flash; look.time = time;
 
     } };

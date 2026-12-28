@@ -1,6 +1,6 @@
 /* HONOR — orquestra: lê o scroll, escolhe a cena, passa a bola pro motor. */
 import { Motor, measureMark, clamp, ss } from "./motor.js";
-import { Hero, DRAW1 } from "./hero.js";
+import { Hero, INICIO } from "./hero.js";
 import { Pista } from "./pista.js";
 import { Linha } from "./linha.js";
 import { Tigre } from "./tigre.js";
@@ -61,9 +61,9 @@ function liga() {
     } else if (c === "linha") { const n = (S.linha.offsetHeight - vh) / vh, a = .7 / n, b = 1 - .5 / n, q = suave.linha; linha.update(dt, (q - a) / (b - a), ss(0, a, q), ss(b, 1, q)); m.render(linha.scene, linha.cam, linha.look); som.vel(Math.abs(G.linha.p - q) * 12); }
     else if (c === "tigre") { tigre.update(dt, clamp((vh - G.tigre.top) / (vh * 1.55))); m.render(tigre.scene, tigre.cam, tigre.look); som.vel(0); }
 
-    if (!lit && hero.clock > DRAW1 + .55) { lit = true; pista.aquece(); root.classList.remove("intro"); root.classList.add("on"); }
+    if (!lit && hero.clock > INICIO + (m.wide ? .55 : 1.15)) { lit = true; pista.aquece(); root.classList.remove("intro"); root.classList.add("on"); }
     caps.forEach((e, i) => e.classList.toggle("vis", lit && c === "hero" && ph >= WIN[i][0] && ph < WIN[i][1]));
-    $("#cue").classList.toggle("vis", ph < .04 && hero.clock > DRAW1 + 2.4); shade.style.opacity = ph > .8 ? 1 - ss(.8, .9, ph) : "";
+    $("#cue").classList.toggle("vis", ph < .04 && hero.clock > INICIO + 2.4); shade.style.opacity = ph > .8 ? 1 - ss(.8, .9, ph) : "";
   }
   function frame(now) {
     raf = requestAnimationFrame(frame); const real = (now - last) / 1000; last = now; tick(Math.min(.05, real));
