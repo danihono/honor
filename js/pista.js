@@ -1,5 +1,6 @@
 /* HONOR — a pista. Uma estrada molhada à noite; cada parada é um projeto num telão, ou um portal em forma da logo.
-   A lista vem do HTML (.st): data-tipo="portal | site | app | video", data-tela, data-video, data-lado. */
+   A lista vem do HTML (.st): data-tipo="portal | site | app | video", data-tela, data-video;
+   app com data-telas="b,c" ganha dois celulares atrás do principal. */
 import { T, clamp, ss, mix, FLOOR, geo, tubeGeo, VERT, BASE, dual, pair, Streaks, loadImage, blobUrl } from "./motor.js";
 
 const D = 8;                       /* distância entre paradas */
@@ -57,7 +58,7 @@ export function Pista(m, els) {
       vec3 c=mix(off,t,uHas*ini*pisca)+vec3(1.,.3,.1)*exp(-abs((1.-uv.y)-uOn)*60.)*step(.01,uOn)*step(uOn,.98)*2.;
       float m=smoothstep(.0,-.006,d), rim=smoothstep(.008,.0,abs(d-.022)-.011);
       float dist=distance(vW,uCam), fog=exp(-max(dist-5.,0.)*.11);
-      vec3 col=c*m+mix(NEON*1.7,vec3(1.,.2,.05)*2.6,.4)*rim*(.13+.87*uOn);
+      vec3 col=c*m+mix(NEON*1.7,vec3(1.,.2,.05)*2.6,.4)*rim*(.07+.93*uOn);
       float k=uMir>.5 ? .5*exp(-(vW.y-uFloor)*.75) : 1.;
       gl_FragColor=vec4(col*fog*k, rim*(1.-m)); }`;
   const vazio = new T.DataTexture(new Uint8Array([8, 4, 3, 255]), 1, 1); vazio.needsUpdate = true;
@@ -67,15 +68,23 @@ export function Pista(m, els) {
     const g = s.g = new T.Group(); scene.add(g);
     s.u = { ...C, uMap: { value: vazio }, uSize: { value: new T.Vector2(1, 1) }, uOn: { value: 0 }, uHas: { value: 0 }, uR: { value: s.tipo === "app" || s.a < 1 ? .16 : .06 }, uCor: { value: s.cor } };
     s.mesh = pair(new T.PlaneGeometry(1, 1), dual(SCREEN, s.u, { side: T.DoubleSide }), g)[1]; s.mesh.userData.s = s;
+    s.ex = (s.el.dataset.telas || "").split(",").filter(Boolean).map((src, j) => {
+      const e = { src, k: j ? 1 : -1, g: new T.Group(), u: { ...s.u, uMap: { value: vazio }, uSize: { value: new T.Vector2(1, 1) }, uHas: { value: 0 } } };
+      scene.add(e.g); pair(new T.PlaneGeometry(1, 1), dual(SCREEN, e.u, { side: T.DoubleSide }), e.g); return e; });
+  }
+  async function pinta(src, u) {
+    const im = await loadImage(src), t = new T.Texture(im); t.flipY = false; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = 8; t.needsUpdate = true;
+    m.R.initTexture(t); u.uMap.value = t; u.uHas.value = 1; return im;
   }
   async function carrega(s) {
     if (s.load) return; s.load = 1;
     try {
-      const im = await loadImage(s.el.dataset.tela), t = new T.Texture(im); t.flipY = false; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = 8; t.needsUpdate = true;
-      m.R.initTexture(t); s.u.uMap.value = t; s.u.uHas.value = 1;
+      for (const e of s.ex) if (!e.u.uHas.value) await pinta(e.src, e.u);
+      const im = await pinta(s.el.dataset.tela, s.u);
       ax.drawImage(im, 0, 0, 1, 1); const c = ax.getImageData(0, 0, 1, 1).data; s.cor.setRGB((c[0] / 255) ** 1.8, (c[1] / 255) ** 1.8, (c[2] / 255) ** 1.8);
       if (s.el.dataset.video) {
         const v = s.v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.src = await blobUrl(s.el.dataset.video);
+        if (s.el.dataset.inicio) v.currentTime = +s.el.dataset.inicio;            /* pula o começo escuro só no telão */
         v.addEventListener("playing", () => { if (s.vt) return; s.vt = new T.VideoTexture(v); s.vt.flipY = false; s.vt.generateMipmaps = false; s.vt.minFilter = T.LinearFilter; s.u.uMap.value = s.vt; });
       }
     } catch (e) { s.load = 0; s.err = (s.err || 0) + 1; if (s.err > 2) s.load = 1; }
@@ -103,8 +112,12 @@ export function Pista(m, els) {
     for (const s of telas) {
       let h, w; if (wide) { w = Math.min(larg * .47, 3.5); h = Math.min(w / s.a, 2.55); w = h * s.a; } else { w = larg * .86; h = Math.min(w / s.a, 1.8); w = h * s.a; }
       s.w = w; s.h = h; s.u.uSize.value.set(w + .1, h + .1); s.g.scale.set(w + .1, h + .1, 1);
-      s.x = wide ? s.lado * (w / 2 + .42) : s.lado * .12; s.y = wide ? Math.max(.12, FLOOR + .22 + h / 2) : s.a < 1 ? .02 : .1;
+      const leque = s.ex.length ? (wide ? 1.42 : .98) * w : w / 2;             /* meia largura do conjunto */
+      s.x = wide ? s.lado * (leque + .42) : s.lado * .12; s.y = wide ? Math.max(.12, FLOOR + .22 + h / 2) : s.a < 1 ? .02 : .1;
       s.g.position.set(s.x, s.y, s.z); s.g.rotation.y = -s.lado * (wide ? .24 : .1);
+      for (const e of s.ex) { const f = wide ? .86 : .82, gw = w * f, gh = h * f, a = s.g.rotation.y, dx = e.k * (leque - gw / 2);
+        e.u.uSize.value.set(gw + .1, gh + .1); e.g.scale.set(gw + .1, gh + .1, 1); e.g.rotation.y = a - e.k * .16;
+        e.g.position.set(s.x + dx * Math.cos(a) - .3 * Math.sin(a), s.y - (h - gh) / 2, s.z - dx * Math.sin(a) - .3 * Math.cos(a)); }
       s.tx = wide ? s.x - s.lado * larg * .222 : 0;
     }
   }
@@ -135,7 +148,7 @@ export function Pista(m, els) {
       for (let j = 0; j < NL; j++) { const lz = z + 1 - j * .95, d = -lz / D - C.uS.value; road[j].set(xs(lz), FLOOR + .13, lz, d < 3 && lz < 9 ? Math.exp(-Math.max(d, 0) * .35) : 0); }
       const perto = [];
       for (const q of telas) {
-        const d = q.i - s, vis = d > -.95 && d < 3.6; q.g.visible = vis; if (d > -2 && d < 4) carrega(q);
+        const d = q.i - s, vis = d > -.95 && d < 3.6; q.g.visible = vis; for (const e of q.ex) e.g.visible = vis; if (d > -2 && d < 4) carrega(q);
         const alvo = d < .72 && d > -1 ? 1 : 0; q.on = alvo ? Math.min(1, q.on + dt * 1.9 * q.u.uHas.value) : Math.max(0, q.on - dt * 3); q.u.uOn.value = q.on;
         if (vis) perto.push(q);
         if (q.v) { const toca = Math.abs(d) < .6; if (toca && q.v.paused) q.v.play().catch(() => {}); else if (!toca && !q.v.paused) q.v.pause(); }

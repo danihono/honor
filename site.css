@@ -52,13 +52,17 @@ nav::before{transition:opacity .3s}.cheio nav::before{opacity:0}.claro nav::befo
 .st p{color:var(--soft);margin-top:14px;max-width:36ch}.st .btn{margin-top:22px}
 .st .seg{color:#fff;font-weight:600}.st .seg b{font-weight:600;color:var(--hot);margin-left:14px}
 .st img{border-radius:14px;width:100%;height:auto;margin-bottom:22px}.st img.alto{width:auto;height:420px}
+.trio{display:flex;gap:10px}.st .trio img.alto{width:31%;height:auto;min-width:0}.vivo .trio{display:none}
+.st:has(.mil) h3{font-size:clamp(44px,6vw,98px)}
+.st .par{display:flex;flex-wrap:wrap;gap:0 12px}
+.st .mil{color:var(--hot);font-weight:700;font-size:clamp(30px,3.4vw,54px);line-height:1.05;margin-top:16px;max-width:none}
 
 /* ---------- com 3D ---------- */
 .vivo #gl{display:block;position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0}
 .vivo #flood{display:block;position:fixed;inset:0;height:100lvh;background:var(--accent);opacity:0;pointer-events:none;z-index:0}
 .vivo .preso .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
 .vivo #topo{height:480vh;padding:0}
-.vivo #projetos{height:1500vh;margin-top:-100vh}
+.vivo #projetos{height:2050vh;margin-top:-100vh}
 .vivo #processo{height:760vh;margin-top:-100vh}
 .vivo #contato{height:190vh}
 .vivo #still{display:none}
