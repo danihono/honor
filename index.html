@@ -1,315 +1,210 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HONOR — Tecnologia que potencializa</title>
-<link rel="icon" type="image/png" href="assets/logo-mark.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<title>HONOR · Tecnologia que potencializa</title>
+<meta name="claude:search" content="Site da HONOR, estúdio de sites, sistemas, apps e conteúdos com IA. Uma linha de neon laranja acende a logo, vira uma pista noturna onde cada projeto é um telão, se redesenha em cada etapa do processo e termina num tigre feito de brasas. Portfólio imersivo em 3D ao vivo, comandado pelo scroll.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sites, sistemas, apps e conteúdos com IA. Transformamos ideias em experiências digitais que unem criatividade, estratégia e tecnologia.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>
+/* a página nasce legível; só vira 3D se der conta. Se os módulos não subirem em 9 s, volta ao normal. */
+(function(h){var ok=false;try{ok=!matchMedia("(prefers-reduced-motion: reduce)").matches&&!!document.createElement("canvas").getContext("webgl2")}catch(e){}
+h.className=ok?"vivo intro":"on";if(ok)setTimeout(function(){if(!window.heroOK)h.className="on"},9000)})(document.documentElement);
+</script>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="flood" aria-hidden="true"></div>
 
-<!-- WhatsApp comercial: (19) 98448-7271 -> wa.me/5519984487271
-     O link aparece em 7 pontos desta pagina (nav, hero, processo, cases,
-     CTA final, rodape social e rodape "Contato"). Ao trocar o numero ou a
-     mensagem, buscar por "wa.me/" e atualizar todas as ocorrencias. -->
-
-<!-- ============ NAV ============ -->
-<nav class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="HONOR — Technology by HONOR">
-      <img class="brand-logo" src="assets/logo-full.png" alt="HONOR — Technology by HONOR" />
-    </a>
-    <div class="nav-links" id="navLinks">
-      <span class="nav-ring" aria-hidden="true">
-        <span class="nav-ring__glow"></span>
-        <span class="nav-ring__clip"><span class="nav-ring__grad"></span></span>
-      </span>
-      <a href="#solucoes">Soluções</a>
-      <a href="#resultados">Portfólio</a>
-      <a href="#processo">Processo</a>
-      <a href="#contato">Insights</a>
-    </div>
-    <a class="lg-cta nav-cta" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">
-      <span class="lg-cta__ring" aria-hidden="true"><span class="lg-cta__grad"></span></span>
-      <span class="lg-cta__label">Fale conosco <span class="ar">→</span></span>
-    </a>
-  </div>
+<!-- WhatsApp comercial: (19) 98448-7271. Ao trocar, buscar por "wa.me/" nesta página. -->
+<nav aria-label="Principal">
+  <a class="logo" href="#topo" aria-label="HONOR, voltar ao começo"><img src="assets/logo-full-light.png" alt="HONOR, Technology by HONOR" width="825" height="215"></a>
+  <div class="links"><a href="#projetos" data-parada="0">Sites</a><a href="#projetos" data-parada="10">Apps</a><a href="#projetos" data-parada="13">Vídeos</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a></div>
+  <div class="acoes"><button id="som" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h2l2-6 3 13 3-10 2 5 1-2h3"/></svg><span>Som</span></button><a class="btn line" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Fale conosco</a></div>
 </nav>
 
+<main>
 <!-- ============ HERO ============ -->
-<header class="hero hero--video" id="top">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-    <source src="assets/hero.mp4" type="video/mp4" />
-  </video>
-  <canvas id="particles" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow reveal">Technology <span class="muted">by</span> HONOR</p>
-        <h1 class="display reveal d1">Tecnologia que<br>potencializa.<br><span class="ital">Impacto que<br>permanece.</span></h1>
-        <p class="lead reveal d2">Transformamos ideias em experiências digitais que unem criatividade, estratégia e tecnologia para gerar crescimento real.</p>
-        <div class="hero-actions reveal d3">
-          <a class="btn btn-fill" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar com especialista <span class="ar">→</span></a>
-          <a class="btn btn-ghost" href="portfolio.html">Meu portfólio <span class="ar">→</span></a>
-        </div>
-      </div>
+<header id="topo" class="preso">
+  <div class="pin">
+    <!-- este path é a logo: o 3D inteiro é medido a partir dele -->
+    <svg id="still" viewBox="0 0 490 571" aria-hidden="true"><path id="mark" d="M320 478A78 78 0 0 0 476 478V115A101 101 0 0 0 301 45L36 315A79 79 0 0 0 149 426L247 327A43 43 0 0 1 320 358Z"/></svg>
+    <div class="shade"></div>
+    <div class="cap" id="c0">
+      <h1><span class="ln" style="--i:0"><span>Tecnologia que</span></span><span class="ln" style="--i:1"><span>potencializa.</span></span><span class="ln" style="--i:2"><span><i>Impacto que</i></span></span><span class="ln" style="--i:3"><span><i>permanece.</i></span></span></h1>
+      <p class="fd" style="--i:5">Transformamos ideias em experiências digitais que unem criatividade, estratégia e tecnologia para gerar crescimento real.</p>
+      <div class="row fd" style="--i:6"><a class="btn fill" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar com especialista</a><a class="btn line" href="#projetos" data-parada="0">Ver projetos</a></div>
     </div>
+    <div class="cap" id="c1"><h2><span class="ln" style="--i:0"><span>Criatividade</span></span></h2><p class="fd" style="--i:2">A ideia nasce aqui.</p></div>
+    <div class="cap" id="c2"><h2><span class="ln" style="--i:0"><span>Estratégia</span></span></h2><p class="fd" style="--i:2">A ideia ganha direção.</p></div>
+    <div class="cap" id="c3"><h2><span class="ln" style="--i:0"><span>Tecnologia</span></span></h2><p class="fd" style="--i:2">A ideia vira produto no ar.</p></div>
+    <div id="cue" aria-hidden="true"></div>
+    <button id="skip" type="button">Pular abertura</button>
   </div>
 </header>
 
-<!-- ============ TRUST BAND ============ -->
-<section class="trustband">
-  <p class="trust-label">Confiança de quem inova</p>
-  <div class="marquee" aria-label="Marcas que confiam na HONOR">
-    <div class="marquee-track">
-      <span class="m-item">Level Jiu Jitsu</span><span class="m-sep"></span>
-      <span class="m-item">Follow Advisor</span><span class="m-sep"></span>
-      <span class="m-item">Voratte</span><span class="m-sep"></span>
-      <span class="m-item">Follow Labs</span><span class="m-sep"></span>
-      <span class="m-item">Taekwondo Won Hyo</span><span class="m-sep"></span>
-      <span class="m-item" aria-hidden="true">Level Jiu Jitsu</span><span class="m-sep" aria-hidden="true"></span>
-      <span class="m-item" aria-hidden="true">Follow Advisor</span><span class="m-sep" aria-hidden="true"></span>
-      <span class="m-item" aria-hidden="true">Voratte</span><span class="m-sep" aria-hidden="true"></span>
-      <span class="m-item" aria-hidden="true">Follow Labs</span><span class="m-sep" aria-hidden="true"></span>
-      <span class="m-item" aria-hidden="true">Taekwondo Won Hyo</span><span class="m-sep" aria-hidden="true"></span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SOLUÇÕES ============ -->
-<section class="section solucoes" id="solucoes">
-  <div class="sol-bg" data-parallax="0.03" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow reveal">Soluções que criam impacto real</span>
-      <h2 class="h2 reveal d1">Estratégia, tecnologia e criatividade<br>que aceleram o que <span class="ital">realmente importa.</span></h2>
-    </div>
-
-    <div class="sol-grid">
-      <article class="sol-card reveal d1">
-        <span class="num">01</span>
-        <h3>Landing Pages</h3>
-        <p>Páginas que convertem — design, copy e performance trabalhando juntos.</p>
-        <a class="sol-go" href="landing-pages.html" aria-label="Ver o portfólio de landing pages">Ver portfólio <span class="ar" aria-hidden="true">&rarr;</span></a>
+<!-- ============ A PISTA: cada .st é uma parada (js/pista.js lê os data-*) ============ -->
+<section id="projetos" class="preso" aria-label="Projetos">
+  <div class="pin"><div class="vinheta"></div>
+    <div class="lista">
+      <article class="st portal" data-tipo="portal" data-nome="Sites que param o dedo"><h2><span class="ln" style="--i:0"><span>Sites que</span></span><span class="ln" style="--i:1"><span>param o dedo</span></span></h2><p class="fd" style="--i:2">Páginas que convertem: design, copy e performance trabalhando juntos.</p></article>
+      <article class="st" data-tipo="site" data-nome="Level Jiu-Jitsu" data-tela="assets/tela/level.webp">
+        <img src="assets/tela/level.webp" alt="Tela do site Level Jiu-Jitsu" width="1280" height="760" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Level Jiu-Jitsu</span></span></h3><p class="fd seg" style="--i:1">Academia<b>+120k visitantes gerados</b></p><p class="fd" style="--i:2">Landing page imersiva para academia de Jiu-Jitsu: Jiu-Jitsu para a Vida.</p>
+        <a class="btn line fd" style="--i:3" href="https://www.leveljiujitsu.com.br/" target="_blank" rel="noopener" aria-label="Abrir leveljiujitsu.com.br">Abrir o site</a>
       </article>
-      <article class="sol-card reveal d2">
-        <span class="num">02</span>
-        <h3>Sistemas &amp; Apps</h3>
-        <p>Plataformas sob medida, escaláveis e prontas para crescer com você.</p>
-        <a class="sol-go" href="sistemas.html" aria-label="Ver o portfólio de sistemas e apps">Ver portfólio <span class="ar" aria-hidden="true">&rarr;</span></a>
+      <article class="st" data-tipo="site" data-nome="Karmel" data-tela="assets/tela/karmel.webp">
+        <img src="assets/tela/karmel.webp" alt="Tela do site Karmel" width="1280" height="760" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Karmel</span></span></h3><p class="fd seg" style="--i:1">Gastronomia</p><p class="fd" style="--i:2">Landing page de cookieria artesanal: hero em vídeo, sabores da semana e monte o seu.</p>
+        <a class="btn line fd" style="--i:3" href="https://danihono.github.io/Karmel/" target="_blank" rel="noopener" aria-label="Abrir danihono.github.io/Karmel">Abrir o site</a>
       </article>
-      <article class="sol-card reveal d3">
-        <span class="num">03</span>
-        <h3>Conteúdos com IA</h3>
-        <p>Criação inteligente que amplia produção sem perder a alma da marca.</p>
-        <a class="sol-go" href="conteudos-ia.html" aria-label="Ver o portfólio de conteúdos com IA">Ver portfólio <span class="ar" aria-hidden="true">&rarr;</span></a>
+      <article class="st" data-tipo="site" data-nome="Follow Advisor" data-tela="assets/tela/follow-advisor.webp">
+        <img src="assets/tela/follow-advisor.webp" alt="Tela do site Follow Advisor" width="1280" height="760" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Follow Advisor</span></span></h3><p class="fd seg" style="--i:1">Consultoria<b>+32% conversão média</b></p><p class="fd" style="--i:2">Landing page institucional para consultoria em Qualidade, Supply-Chain e Projetos.</p>
+        <a class="btn line fd" style="--i:3" href="https://www.followadvisor.com/" target="_blank" rel="noopener" aria-label="Abrir followadvisor.com">Abrir o site</a>
+      </article>
+      <article class="st" data-tipo="site" data-nome="Espaço Serrano" data-tela="assets/tela/serrano.webp">
+        <img src="assets/tela/serrano.webp" alt="Tela do site Espaço Serrano" width="1280" height="760" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Espaço Serrano</span></span></h3><p class="fd seg" style="--i:1">Esporte</p><p class="fd" style="--i:2">Quadras de areia em Vinhedo: futevôlei, beach tennis e agendamento de aula.</p>
+        <a class="btn line fd" style="--i:3" href="https://danihono.github.io/Serrano/" target="_blank" rel="noopener" aria-label="Abrir danihono.github.io/Serrano">Abrir o site</a>
+      </article>
+      <article class="st" data-tipo="site" data-nome="Alterosa MK" data-tela="assets/tela/alterosa-mk.webp">
+        <img src="assets/tela/alterosa-mk.webp" alt="Tela do site Alterosa MK" width="1280" height="760" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Alterosa MK</span></span></h3><p class="fd seg" style="--i:1">Indústria</p><p class="fd" style="--i:2">Fabricante de cartões de pagamento, telecom e identificação. Anatomia do chip à antena.</p>
+        <a class="btn line fd" style="--i:3" href="https://danihono.github.io/MK/" target="_blank" rel="noopener" aria-label="Abrir danihono.github.io/MK">Abrir o site</a>
+      </article>
+      <article class="st" data-tipo="site" data-nome="NutrIA" data-tela="assets/tela/nutria.webp">
+        <img src="assets/tela/nutria.webp" alt="Tela do site NutrIA" width="1280" height="760" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>NutrIA</span></span></h3><p class="fd seg" style="--i:1">Startup de IA</p><p class="fd" style="--i:2">IA para alimentação: plano sob medida e análise do prato por foto.</p>
+        <a class="btn line fd" style="--i:3" href="https://danihono.github.io/NutrIA/" target="_blank" rel="noopener" aria-label="Abrir danihono.github.io/NutrIA">Abrir o site</a>
+      </article>
+      <article class="st" data-tipo="site" data-nome="Travessia" data-tela="assets/tela/travessia.webp">
+        <img src="assets/tela/travessia.webp" alt="Tela do site Travessia" width="1280" height="760" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Travessia</span></span></h3><p class="fd seg" style="--i:1">Plataforma, FollowLabs<b>+45 projetos entregues</b></p><p class="fd" style="--i:2">Landing page premium para plataforma de governança, compliance e qualidade.</p>
+        <a class="btn line fd" style="--i:3" href="https://travessia.solutions/" target="_blank" rel="noopener" aria-label="Abrir travessia.solutions">Abrir o site</a>
+      </article>
+      <article class="st" data-tipo="site" data-nome="Won-Hyo" data-tela="assets/tela/wonhyo.webp">
+        <img src="assets/tela/wonhyo.webp" alt="Tela do site Won-Hyo" width="1280" height="760" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Won-Hyo</span></span></h3><p class="fd seg" style="--i:1">Taekwondo</p><p class="fd" style="--i:2">Site do clube do Mestre Tilico, com filosofia, espaço e aula experimental.</p>
+        <a class="btn line fd" style="--i:3" href="https://danihono.github.io/WonHyu/" target="_blank" rel="noopener" aria-label="Abrir danihono.github.io/WonHyu">Abrir o site</a>
+      </article>
+      <article class="st" data-tipo="site" data-nome="Nubank" data-tela="assets/tela/nubank.webp">
+        <img src="assets/tela/nubank.webp" alt="Tela do site Nubank" width="1280" height="760" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Nubank</span></span></h3><p class="fd seg" style="--i:1">Conceito</p><p class="fd" style="--i:2">Exercício de redesign feito pela HONOR. Projeto conceito: não é site oficial nem trabalho de cliente.</p>
+        <a class="btn line fd" style="--i:3" href="https://danihono.github.io/nubank/" target="_blank" rel="noopener" aria-label="Abrir danihono.github.io/nubank">Abrir o site</a>
+      </article>
+      <article class="st portal" data-tipo="portal" data-nome="Sistemas e apps"><h2><span class="ln" style="--i:0"><span>Sistemas</span></span><span class="ln" style="--i:1"><span>e apps</span></span></h2><p class="fd" style="--i:2">Plataformas sob medida, escaláveis e prontas para crescer com você.</p></article>
+      <article class="st" data-tipo="app" data-razao=".689" data-nome="App do aluno" data-tela="assets/tela/app-level.webp">
+        <img class="alto" src="assets/tela/app-level.webp" alt="Tela do App do aluno" width="570" height="827" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>App do aluno</span></span></h3><p class="fd seg" style="--i:1">Level Jiu-Jitsu<b>+19% retenção</b></p><p class="fd" style="--i:2">Área do aluno para acompanhar treinos, conquistas e a jornada no tatame.</p>
+      </article>
+      <article class="st" data-tipo="app" data-razao=".464" data-nome="Bolão" data-tela="assets/tela/app-bolao.webp">
+        <img class="alto" src="assets/tela/app-bolao.webp" alt="Tela do Bolão" width="550" height="1186" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Bolão</span></span></h3><p class="fd seg" style="--i:1">App de palpites<b>+28% engajamento</b></p><p class="fd" style="--i:2">Ranking ao vivo, rodadas e pontuação automática para competições entre participantes.</p>
+      </article>
+      <article class="st portal" data-tipo="portal" data-nome="Conteúdos com IA"><h2><span class="ln" style="--i:0"><span>Conteúdos</span></span><span class="ln" style="--i:1"><span>com IA</span></span></h2><p class="fd" style="--i:2">Criação inteligente que amplia produção sem perder a alma da marca.</p></article>
+      <article class="st" data-tipo="video" data-nome="Comercial HONOR" data-tela="assets/ia/honor-comercial.jpg" data-video="assets/ia/honor-comercial.mp4">
+        <img src="assets/ia/honor-comercial.jpg" alt="Quadro do vídeo Comercial HONOR" width="1280" height="720" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Comercial HONOR</span></span></h3><p class="fd seg" style="--i:1">20 segundos</p><p class="fd" style="--i:2">Filme institucional da marca, criado com IA.</p>
+        <button class="btn line fd" style="--i:3" type="button" data-assistir>Assistir com som</button>
+      </article>
+      <article class="st" data-tipo="video" data-formato="reels" data-nome="Level, reels" data-tela="assets/ia/level-reels.jpg" data-video="assets/ia/level-reels.mp4">
+        <img class="alto" src="assets/ia/level-reels.jpg" alt="Quadro do vídeo Level, reels" width="720" height="1280" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Level, reels</span></span></h3><p class="fd seg" style="--i:1">40 segundos</p><p class="fd" style="--i:2">Reels para a academia de Jiu-Jitsu, pensados para retenção.</p>
+        <button class="btn line fd" style="--i:3" type="button" data-assistir>Assistir com som</button>
+      </article>
+      <article class="st" data-tipo="video" data-nome="Travessia" data-tela="assets/ia/travessia.jpg" data-video="assets/ia/travessia.mp4">
+        <img src="assets/ia/travessia.jpg" alt="Quadro do vídeo Travessia" width="1280" height="720" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Travessia</span></span></h3><p class="fd seg" style="--i:1">1 minuto e 8</p><p class="fd" style="--i:2">Vídeo institucional da plataforma de governança e compliance.</p>
+        <button class="btn line fd" style="--i:3" type="button" data-assistir>Assistir com som</button>
+      </article>
+      <article class="st" data-tipo="video" data-formato="reels" data-nome="Fera Rugi" data-tela="assets/ia/fera-rugi.jpg" data-video="assets/ia/fera-rugi.mp4">
+        <img class="alto" src="assets/ia/fera-rugi.jpg" alt="Quadro do vídeo Fera Rugi" width="720" height="1280" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Fera Rugi</span></span></h3><p class="fd seg" style="--i:1">23 segundos</p><p class="fd" style="--i:2">Reels vertical com estética premium para redes sociais.</p>
+        <button class="btn line fd" style="--i:3" type="button" data-assistir>Assistir com som</button>
+      </article>
+      <article class="st" data-tipo="video" data-nome="Follow Advisor" data-tela="assets/ia/follow-advisor.jpg" data-video="assets/ia/follow-advisor.mp4">
+        <img src="assets/ia/follow-advisor.jpg" alt="Quadro do vídeo Follow Advisor" width="1280" height="720" loading="lazy">
+        <h3><span class="ln" style="--i:0"><span>Follow Advisor</span></span></h3><p class="fd seg" style="--i:1">49 segundos</p><p class="fd" style="--i:2">Motion de apresentação da consultoria em Qualidade e Supply-Chain.</p>
+        <button class="btn line fd" style="--i:3" type="button" data-assistir>Assistir com som</button>
       </article>
     </div>
+    <label class="mapa"><span class="so">Andar pela pista de projetos</span><input id="trilho" type="range" min="0" max="18" step="0.01" value="0"></label>
   </div>
 </section>
 
-<!-- ============ PORTFÓLIO (porta de entrada) ============
-     data-variant: "ab" (showreel + 3 portas), "a" (só portas) ou "b" (só showreel). -->
-<section class="pt" id="resultados" data-variant="b">
-  <div class="wrap">
-    <div class="sec-head pt-head">
-      <span class="eyebrow reveal">Portfólio</span>
-      <h2 class="h2 reveal d1">Veja o que já <span class="ital">entreguei.</span></h2>
-    </div>
-
-    <!-- B · showreel -->
-    <a class="pt-reel reveal d2" href="portfolio.html" aria-label="Acesse meu portfólio">
-      <video class="pt-reel-vid" muted loop playsinline preload="none" poster="assets/ia/honor-comercial.jpg" data-autoplay>
-        <source src="assets/ia/honor-comercial.webm" type="video/webm" />
-        <source src="assets/ia/honor-comercial.mp4" type="video/mp4" />
-      </video>
-      <span class="pt-reel-rec" aria-hidden="true"><i></i> Showreel · 2026</span>
-      <span class="pt-reel-cta"><span>Acesse meu portfólio</span><b class="ar" aria-hidden="true">&rarr;</b></span>
-    </a>
-  </div>
-</section>
-
-<!-- ============ PROCESSO ============ -->
-<section class="section processo" id="processo">
-  <div class="wrap proc-grid">
-    <div class="proc-art reveal" aria-hidden="true">
-      <img src="assets/sphere-1-soft.png" alt="Esfera de vidro com o número 1 da HONOR se dispersando em partículas de pó laranja" />
-    </div>
-    <div class="proc-main">
-      <span class="eyebrow reveal">Nosso processo</span>
-      <h2 class="h2 reveal d1">Do desafio à transformação.<br>Um método claro, um <span class="ital">impacto real.</span></h2>
-      <div class="steps reveal d2">
-        <svg class="wire" viewBox="0 0 900 80" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M40 40 C 180 -10, 260 90, 380 40 S 600 -10, 720 40 S 860 60, 880 30" />
-        </svg>
-        <div class="step">
-          <div class="dot">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          </div>
-          <p class="num">01</p><h3>Descobrir</h3>
-          <p>Entendemos o desafio e o contexto.</p>
-        </div>
-        <div class="step">
-          <div class="dot">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h11l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M9 3v6M9 14h6"/></svg>
-          </div>
-          <p class="num">02</p><h3>Estratégia</h3>
-          <p>Desenhamos o plano e definimos o caminho.</p>
-        </div>
-        <div class="step">
-          <div class="dot">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 8-5 4 5 4M15 8l5 4-5 4"/></svg>
-          </div>
-          <p class="num">03</p><h3>Executar</h3>
-          <p>Desenvolvemos com agilidade e precisão.</p>
-        </div>
-        <div class="step">
-          <div class="dot">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>
-          </div>
-          <p class="num">04</p><h3>Evoluir</h3>
-          <p>Mensuramos, aprendemos e otimizamos sempre.</p>
-        </div>
-      </div>
-      <a class="btn btn-fill reveal d3" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Conheça nosso método <span class="ar">→</span></a>
+<!-- ============ A LINHA: processo e números (js/linha.js desenha cada data-desenho) ============ -->
+<section id="processo" class="preso" aria-label="Processo e números">
+  <div class="pin"><div class="shade"></div>
+    <div class="lista">
+      <article class="st" data-desenho="descobrir"><h3><span class="ln" style="--i:0"><span>Descobrir</span></span></h3><p class="fd" style="--i:1">Entendemos o desafio e o contexto. No começo é tudo embolado, e tá certo.</p></article>
+      <article class="st" data-desenho="estrategia"><h3><span class="ln" style="--i:0"><span>Estratégia</span></span></h3><p class="fd" style="--i:1">Desenhamos o plano e definimos o caminho.</p></article>
+      <article class="st" data-desenho="executar"><h3><span class="ln" style="--i:0"><span>Executar</span></span></h3><p class="fd" style="--i:1">Desenvolvemos com agilidade e precisão.</p></article>
+      <article class="st" data-desenho="evoluir"><h3><span class="ln" style="--i:0"><span>Evoluir</span></span></h3><p class="fd" style="--i:1">Mensuramos, aprendemos e otimizamos sempre.</p></article>
+      <article class="st" data-desenho="mais30"><h3><span class="ln" style="--i:0"><span>+30 projetos</span></span></h3><p class="fd" style="--i:1">entregues, e contando.</p></article>
+      <article class="st" data-desenho="mais20"><h3><span class="ln" style="--i:0"><span>+20 clientes</span></span></h3><p class="fd" style="--i:1">atendidos.</p></article>
+      <article class="st" data-desenho="marca"><h3><span class="ln" style="--i:0"><span>1 ano</span></span></h3><p class="fd" style="--i:1">de história. Pouco tempo de estrada, muita entrega no ar.</p></article>
+      <article class="st" data-desenho="dois"><h3><span class="ln" style="--i:0"><span>2 continentes</span></span></h3><p class="fd" style="--i:1">com trabalho nosso rodando.</p></article>
     </div>
   </div>
 </section>
 
-<!-- ============ NÚMEROS (orbes de vidro) ============ -->
-<section class="numbers section" aria-label="A HONOR em números">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow reveal">A Honor em números</span>
-      <h2 class="h2 reveal d1">Pouco tempo de estrada,<br>muita <span class="ital">entrega no ar.</span></h2>
-    </div>
-
-    <div class="orb-row">
-      <!-- trilha de luz ligando os orbes; desenha na entrada como o wire do Processo -->
-      <svg class="orb-wire wire" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M101 60 C168 18, 300 18, 367 60 C434 102, 566 102, 633 60 C700 18, 832 18, 899 60"/>
-      </svg>
-      <ul class="orb-list">
-      <li class="orb-item reveal d1">
-        <div class="orb">
-          <span class="orb-shine" aria-hidden="true"></span>
-          <span class="orb-num" data-odo="30" data-prefix="+">+30</span>
-        </div>
-        <div class="orb-l">projetos<br>entregues</div>
-      </li>
-      <li class="orb-item reveal d2">
-        <div class="orb">
-          <span class="orb-shine" aria-hidden="true"></span>
-          <span class="orb-num" data-odo="20" data-prefix="+">+20</span>
-        </div>
-        <div class="orb-l">clientes<br>atendidos</div>
-      </li>
-      <li class="orb-item reveal d3">
-        <div class="orb">
-          <span class="orb-shine" aria-hidden="true"></span>
-          <span class="orb-num" data-odo="1">1</span>
-        </div>
-        <div class="orb-l">ano<br>de história</div>
-      </li>
-      <li class="orb-item reveal d4">
-        <div class="orb">
-          <span class="orb-shine" aria-hidden="true"></span>
-          <span class="orb-num" data-odo="2">2</span>
-        </div>
-        <div class="orb-l">continentes</div>
-      </li>
-      </ul>
-    </div>
+<!-- ============ SOBRE ============ -->
+<section id="sobre">
+  <div class="foto rv">
+    <svg viewBox="-14 -14 518 599" role="img" aria-label="Daniel Honorato"><defs><clipPath id="corte"><path d="M320 478A78 78 0 0 0 476 478V115A101 101 0 0 0 301 45L36 315A79 79 0 0 0 149 426L247 327A43 43 0 0 1 320 358Z"/></clipPath></defs>
+      <g clip-path="url(#corte)"><image href="assets/daniel.jpg" x="11" y="-119" width="760" height="760" preserveAspectRatio="xMidYMid slice"/></g>
+      <path class="risco" pathLength="1" d="M320 478A78 78 0 0 0 476 478V115A101 101 0 0 0 301 45L36 315A79 79 0 0 0 149 426L247 327A43 43 0 0 1 320 358Z"/></svg>
+  </div>
+  <div class="bio">
+    <h2 class="rv"><span class="ln" style="--i:0"><span>Daniel</span></span><span class="ln" style="--i:1"><span>Honorato</span></span></h2>
+    <p class="papel rv">Desenvolvedor de Software e Inteligência Artificial</p>
+    <p class="rv">Crio sites, sistemas, apps e conteúdos com IA. Já publiquei aplicativos na Play Store e na App Store e trabalho com todo tipo de sistema, integração e cliente. Uso inteligência artificial para facilitar o dia a dia das pessoas.</p>
+    <ol id="traj">
+      <li><b>HONOR, Technology by HONOR</b><span>Hoje</span><p>Sites, sistemas, apps e conteúdos com IA para clientes.</p></li>
+      <li><b>Engenheiro de software, Follow Advisor</b><span>Desde agosto de 2025</span><p>Meio período, em Vinhedo, São Paulo.</p></li>
+      <li><b>Computer Software Engineering, PUC-Campinas</b><span>2024 a 2029</span></li>
+      <li><b>Computer Software Engineering, Grupo Anchieta</b><span>Até o fim de 2028</span></li>
+    </ol>
   </div>
 </section>
 
-<!-- ============ DEPOIMENTO (editorial, no creme) ============ -->
-<section class="section testimonial">
-  <figure class="wrap tm reveal">
-    <div class="tm-mark" aria-hidden="true">&ldquo;</div>
-    <blockquote class="tm-quote">A HONOR superou tudo o que esperávamos. Entenderam nosso negócio, entregaram rápido e com qualidade impecável &mdash; o resultado transformou a Voratte. É o melhor parceiro de tecnologia que já tivemos.</blockquote>
-    <figcaption class="tm-by">
-      <span class="av" aria-hidden="true">RM</span>
-      <span class="tm-who">
-        <span class="nm">Renato Mattos</span>
-        <span class="ro">CEO · Voratte</span>
-      </span>
-    </figcaption>
-  </figure>
-</section>
+<!-- ============ DEPOIMENTO ============ -->
+<section id="voz"><figure>
+  <blockquote data-t="A HONOR superou tudo o que esperávamos. Entenderam nosso negócio, entregaram rápido e com qualidade impecável — o resultado transformou a Voratte. É o melhor parceiro de tecnologia que já tivemos.">A HONOR superou tudo o que esperávamos. Entenderam nosso negócio, entregaram rápido e com qualidade impecável — o resultado transformou a Voratte. É o melhor parceiro de tecnologia que já tivemos.</blockquote>
+  <figcaption><b>Renato Mattos</b><span>CEO da Voratte</span></figcaption>
+</figure>
+<p class="marcas">Quem já acelera com a gente: Level Jiu Jitsu, Follow Advisor, Voratte, Follow Labs e Taekwondo Won Hyo.</p></section>
 
-<!-- ============ CTA ============ -->
-<section class="cta-section" id="contato">
-  <div class="cta-bg" aria-hidden="true"><img src="assets/tiger-soft.png" alt="" /></div>
-  <div class="wrap">
-    <div class="cta-in reveal">
-      <span class="eyebrow">Tecnologia qualquer um faz.</span>
-      <h2 class="h2">Impacto é<br><span class="ital">outra história.</span></h2>
-      <p class="cta-sub">Transformamos ideias em experiências digitais que impulsionam marcas e negócios.</p>
-      <a class="btn btn-fill" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar com Honor <span class="ar">→</span></a>
-      <a class="cta-phone" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.13c-.25.69-1.43 1.32-1.97 1.37-.53.05-1.02.24-3.44-.72-2.89-1.14-4.73-4.09-4.87-4.28-.14-.19-1.16-1.54-1.16-2.94s.73-2.09.99-2.37c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.57.16.29.73 1.2 1.56 1.94 1.07.95 1.98 1.25 2.26 1.39.29.14.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.67.79 1.95.93.29.14.48.22.55.34.07.12.07.69-.18 1.37Z"/></svg>
-        WhatsApp · (19) 98448-7271
-      </a>
+<!-- ============ FINAL: o tigre ============ -->
+<section id="contato" class="preso">
+  <div class="pin"><div class="shade"></div>
+    <div class="fim">
+      <h2 class="rv"><span class="ln" style="--i:0"><span>Tecnologia</span></span><span class="ln" style="--i:1"><span>qualquer um faz.</span></span><span class="ln" style="--i:0"><span><i>Impacto é</i></span></span><span class="ln" style="--i:1"><span><i>outra história.</i></span></span></h2>
+      <p class="fd rv">Transformamos ideias em experiências digitais que impulsionam marcas e negócios.</p>
+      <div class="row fd rv"><a class="btn fill" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar com a HONOR</a><a class="tel" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp (19) 98448-7271</a></div>
     </div>
   </div>
 </section>
+</main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <a class="brand" href="#top" aria-label="HONOR — Technology by HONOR">
-        <img class="brand-logo foot-logo" src="assets/logo-full.png" alt="HONOR — Technology by HONOR" />
-      </a>
-      <p class="lead">Tecnologia, estratégia e criatividade para resultados que permanecem.</p>
-      <div class="foot-soc">
-        <a href="https://www.linkedin.com/in/daniel-honorato-27ba0933b/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21h-4z"/></svg></a>
-        <a href="https://www.instagram.com/ia.honor/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.13c-.25.69-1.43 1.32-1.97 1.37-.53.05-1.02.24-3.44-.72-2.89-1.14-4.73-4.09-4.87-4.28-.14-.19-1.16-1.54-1.16-2.94s.73-2.09.99-2.37c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.65.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.3.37-.42.49-.14.14-.29.29-.12.57.16.29.73 1.2 1.56 1.94 1.07.95 1.98 1.25 2.26 1.39.29.14.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.67.79 1.95.93.29.14.48.22.55.34.07.12.07.69-.18 1.37Z"/></svg></a>
-        <a href="mailto:danihono@icloud.com" aria-label="E-mail"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-      </div>
-    </div>
-    <div class="foot-col">
-      <h4>Navegação</h4>
-      <a href="#top">Sobre</a><a href="#solucoes">Soluções</a><a href="#resultados">Portfólio</a><a href="#contato">Insights</a><a href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Contato</a>
-    </div>
-    <div class="foot-col">
-      <h4>Soluções</h4>
-      <a href="#solucoes">Landing Pages</a><a href="#solucoes">Sistemas</a><a href="#solucoes">Apps</a><a href="#solucoes">Conteúdos IA</a>
-    </div>
-    <div class="foot-col">
-      <h4>Cases</h4>
-      <a href="#resultados">Level Jiu Jitsu</a><a href="#resultados">Follow Advisor</a><a href="#resultados">Voratte</a><a href="#resultados">Follow Labs</a>
-    </div>
-    <div class="foot-col">
-      <h4>Insights</h4>
-      <a href="#">Artigos</a><a href="#">Tendências</a><a href="#">Materiais ricos</a><a href="#">Eventos</a>
-    </div>
-    <div class="foot-news">
-      <h4>Receba novidades</h4>
-      <p>Insights e conteúdos exclusivos direto no seu e-mail.</p>
-      <form class="news-form" onsubmit="return false">
-        <input type="email" placeholder="Seu melhor e-mail" aria-label="E-mail" />
-        <button type="submit" aria-label="Inscrever"><span class="ar">→</span></button>
-      </form>
-    </div>
+<footer>
+  <div class="cols">
+    <p>Tecnologia, estratégia e criatividade para resultados que permanecem.</p>
+    <div><a href="#projetos" data-parada="0">Sites</a><a href="#projetos" data-parada="10">Sistemas e apps</a><a href="#projetos" data-parada="13">Conteúdos com IA</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a></div>
+    <div><a href="https://www.instagram.com/ia.honor/" target="_blank" rel="noopener">Instagram @ia.honor</a><a href="https://www.linkedin.com/in/daniel-honorato-27ba0933b/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:danihono@icloud.com">danihono@icloud.com</a><a href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">(19) 98448-7271</a></div>
   </div>
-  <div class="wrap">
-    <div class="foot-bottom">
-      <span>© 2026 HONOR. Todos os direitos reservados.</span>
-      <div class="links"><a href="#">Política de Privacidade</a><a href="#">Termos de Uso</a></div>
-    </div>
-  </div>
+  <svg class="letreiro rv" viewBox="0 0 1000 214" aria-hidden="true"><text x="500" y="186" text-anchor="middle" textLength="972" lengthAdjust="spacingAndGlyphs">HONOR</text></svg>
+  <small>© 2026 HONOR. Todos os direitos reservados.</small>
 </footer>
 
-<script src="app.js"></script>
-<script src="nav.js"></script>
-<script src="portfolio.js"></script>
-<script type="module" src="orbs3d.js"></script>
+<dialog id="filme" aria-label="Vídeo"><video controls playsinline></video><button id="fecha" type="button" aria-label="Fechar vídeo">Fechar</button></dialog>
+<script type="module" src="js/site.js"></script>
 </body>
 </html>
