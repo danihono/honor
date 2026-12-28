@@ -11,7 +11,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 /* ---------- vale com ou sem 3D ---------- */
 const dlg = $("#filme"), fv = $("#filme video");
 function abreFilme(el) { fv.src = el.dataset.video; fv.poster = el.dataset.tela; dlg.showModal(); fv.muted = false; fv.play().catch(() => {}); }
-$$("[data-assistir]").forEach(b => b.onclick = () => abreFilme(b.closest(".st")));
+$$("[data-assistir]").forEach(b => b.onclick = () => abreFilme(b.closest(".it")));
 $("#fecha").onclick = () => dlg.close(); dlg.addEventListener("close", () => { fv.pause(); fv.removeAttribute("src"); fv.load(); }); dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
 /* citação: palavra por palavra */
@@ -32,7 +32,7 @@ function liga() {
   const m = new Motor($("#gl")); measureMark($("#mark")); m.size();
   const hero = Hero(m), pista = Pista(m, $$("#projetos .st")), linha = Linha(m, $$("#processo .st")), tigre = Tigre(m, "assets/tela/tigre.webp"), som = Som($("#som"));
   window.heroOK = true;
-  const S = { hero: $("#topo"), pista: $("#projetos"), linha: $("#processo"), tigre: $("#contato") }, flood = $("#flood"), rail = $("#trilho"), caps = $$("#topo .cap"), WIN = [[-1, .09], [.17, .33], [.37, .56], [.6, .79]], shade = $("#topo .shade");
+  const S = { hero: $("#topo"), pista: $("#projetos"), linha: $("#processo"), tigre: $("#contato") }, flood = $("#flood"), caps = $$("#topo .cap"), WIN = [[-1, .09], [.17, .33], [.37, .56], [.6, .79]], shade = $("#topo .shade");
   const suave = { hero: 0, pista: 0, linha: 0, tigre: 0 };
   let last = 0, raf = 0, slow = 0, lit = false, down = null, hold = !!window.segura, cena = "", mouse = false;
 
@@ -58,11 +58,10 @@ function liga() {
     else if (c === "pista") {
       const n = (S.pista.offsetHeight - vh) / vh, a = 1 / n, b = 1 - 1 / n, q = suave.pista;
       pista.update(dt, (q - a) / (b - a), ss(0, a, q), ss(b, 1, q)); m.render(pista.scene, pista.cam, pista.look); som.vel(Math.abs(pista.vel) / 2);
-      if (document.activeElement !== rail || !rail.matches(":active")) rail.value = pista.s; rail.style.setProperty("--k", pista.s / (pista.n - 1)); rail.setAttribute("aria-valuetext", pista.st[Math.round(pista.s)].el.dataset.nome);
     } else if (c === "linha") { const n = (S.linha.offsetHeight - vh) / vh, a = .7 / n, b = 1 - .5 / n, q = suave.linha; linha.update(dt, (q - a) / (b - a), ss(0, a, q), ss(b, 1, q)); m.render(linha.scene, linha.cam, linha.look); som.vel(Math.abs(G.linha.p - q) * 12); }
     else if (c === "tigre") { tigre.update(dt, clamp((vh - G.tigre.top) / (vh * 1.55))); m.render(tigre.scene, tigre.cam, tigre.look); som.vel(0); }
 
-    if (!lit && hero.clock > DRAW1 + .55) { lit = true; root.classList.remove("intro"); root.classList.add("on"); }
+    if (!lit && hero.clock > DRAW1 + .55) { lit = true; pista.aquece(); root.classList.remove("intro"); root.classList.add("on"); }
     caps.forEach((e, i) => e.classList.toggle("vis", lit && c === "hero" && ph >= WIN[i][0] && ph < WIN[i][1]));
     $("#cue").classList.toggle("vis", ph < .04 && hero.clock > DRAW1 + 2.4); shade.style.opacity = ph > .8 ? 1 - ss(.8, .9, ph) : "";
   }
@@ -75,19 +74,22 @@ function liga() {
 
   /* ir pra uma parada da pista */
   const vai = (i, behavior = "smooth") => { const vh = innerHeight, tot = S.pista.offsetHeight - vh; scrollTo({ top: S.pista.offsetTop + vh + (tot - 2 * vh) * i / (pista.n - 1), behavior }); };
-  rail.max = pista.n - 1; rail.oninput = () => vai(+rail.value, "instant"); rail.onchange = () => vai(Math.round(+rail.value));
+  /* fichas: a lista de telões em texto, pra clicar ou andar com Tab */
+  pista.st.forEach(q => { q.fichas.forEach((b, j) => b.onclick = () => pista.foca(q.foco === q.it[j] ? null : q.it[j])); q.el.querySelector(".todos").onclick = () => pista.foca(null); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !dlg.open && cena === "pista") pista.foca(null); });
   $$("[data-parada]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); vai(+a.dataset.parada, "instant"); }));
   /* âncoras: chega já dentro da cena */
   $$('a[href="#processo"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); scrollTo({ top: S.linha.offsetTop + innerHeight * .75, behavior: "instant" }); }));
 
   addEventListener("pointermove", e => {
-    if (e.pointerType === "mouse") { const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; for (const s of [hero, pista, linha, tigre]) { s.mx = x; s.my = y; } if (cena === "pista") document.body.style.cursor = !e.target.closest("a,button,input") && pista.acerta(x, -y) ? "pointer" : ""; else if (document.body.style.cursor) document.body.style.cursor = ""; }
+    if (e.pointerType === "mouse") { const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; for (const s of [hero, pista, linha, tigre]) { s.mx = x; s.my = y; } if (cena === "pista") { const t = !e.target.closest("a,button,dialog") && pista.acerta(x, -y); pista.passa(t); document.body.style.cursor = t ? "pointer" : ""; } else if (document.body.style.cursor) document.body.style.cursor = ""; }
     if (hero.grab) { const d = (e.clientX - hero.grab.x) / innerWidth * 3.4; hero.drag += d; hero.dv = hero.dv * .6 + d / Math.max(.008, (e.timeStamp - hero.grab.t) / 1000) * .4; hero.grab = { x: e.clientX, t: e.timeStamp }; }
   });
   addEventListener("pointerdown", e => { if (e.target.closest("a,button,input,dialog")) return; if (cena === "hero" && lit) { hero.grab = { x: e.clientX, t: e.timeStamp }; hero.dv = 0; } });
   for (const n of ["pointerup", "pointercancel"]) addEventListener(n, () => hero.grab = null);
-  /* clicar no telão abre o projeto */
-  addEventListener("click", e => { if (cena !== "pista" || e.target.closest("a,button,input,dialog")) return; const s = pista.acerta(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); s && s.el.querySelector("a,button")?.click(); });
+  /* clicar num telão traz ele pra frente; clicar de novo abre o projeto; clicar fora volta pro paredão */
+  addEventListener("click", e => { if (cena !== "pista" || e.target.closest("a,button,input,dialog")) return; const t = pista.acerta(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+    if (t && t === pista.foco()) t.el.querySelector("a,button")?.click(); else pista.foca(t); });
   $("#gl").addEventListener("webglcontextlost", e => { e.preventDefault(); cancelAnimationFrame(raf); desliga(); });
   $("#skip").onclick = () => hero.skip();
   if (location.hash && location.hash !== "#topo") hero.skip();

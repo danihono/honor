@@ -38,7 +38,7 @@ nav::before{transition:opacity .3s}.cheio nav::before{opacity:0}.claro nav::befo
 .vivo .vis .fd,.vivo .fd.vis{opacity:1;transform:none;transition:opacity .8s,transform .8s var(--ease);transition-delay:calc(var(--i,0)*100ms)}
 
 /* ---------- base sem 3D ---------- */
-#gl,#flood,#cue,#skip,.mapa{display:none}
+#gl,#flood,#cue,#skip,.fichas{display:none}
 .pin{position:relative}
 #still{width:min(46%,480px);position:absolute;right:var(--pad);top:120px;padding:20px;filter:drop-shadow(0 0 6px #ff5a1f) drop-shadow(0 0 34px #f03c0a);overflow:visible}
 #still path{fill:none;stroke:#FF7A3C;stroke-width:7}
@@ -46,8 +46,8 @@ nav::before{transition:opacity .3s}.cheio nav::before{opacity:0}.claro nav::befo
 #topo .cap:not(#c0){margin-top:60px}
 .cap h1{font-size:clamp(42px,5.7vw,88px)}.cap h2{font-size:clamp(46px,6.9vw,116px)}
 .cap p{margin-top:24px;max-width:40ch;color:var(--soft)}.cap{max-width:600px}
-.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px 28px;padding:70px var(--pad)}
-.lista .portal{grid-column:1/-1;margin-top:40px}
+.itens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px 28px;margin-top:60px}
+.lista{padding:0 var(--pad)}#projetos .st{padding-top:110px}#processo .lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px 28px;padding-block:110px}
 .st h2{font-size:clamp(46px,7vw,112px)}.st h3{font-size:clamp(34px,4.6vw,72px)}
 .st p{color:var(--soft);margin-top:14px;max-width:36ch}.st .btn{margin-top:22px}
 .st .seg{color:#fff;font-weight:600}.st .seg b{font-weight:600;color:var(--hot);margin-left:14px}
@@ -61,9 +61,9 @@ nav::before{transition:opacity .3s}.cheio nav::before{opacity:0}.claro nav::befo
 .vivo #gl{display:block;position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0}
 .vivo #flood{display:block;position:fixed;inset:0;height:100lvh;background:var(--accent);opacity:0;pointer-events:none;z-index:0}
 .vivo .preso .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
-.vivo #topo{height:480vh;padding:0}
-.vivo #projetos{height:2050vh;margin-top:-100vh}
-.vivo #processo{height:760vh;margin-top:-100vh}
+.vivo #topo{height:360vh;padding:0}
+.vivo #projetos{height:520vh;margin-top:-100vh}
+.vivo #processo{height:540vh;margin-top:-100vh}
 .vivo #contato{height:190vh}
 .vivo #still{display:none}
 .vivo .cap{position:absolute;left:var(--pad);top:50%;translate:0 -50%;width:min(46vw,600px);margin:0!important;pointer-events:none}
@@ -81,22 +81,25 @@ nav::before{transition:opacity .3s}.cheio nav::before{opacity:0}.claro nav::befo
 .vivo .lista{display:block;padding:0}
 .vivo .st{position:absolute;top:50%;translate:0 -50%;width:min(37vw,520px);margin:0;pointer-events:none}
 .vivo .st.esq,.vivo #processo .st{left:var(--pad)}.vivo .st.dir{right:var(--pad)}
-.vivo .st.portal{width:min(48vw,700px)}.vivo .st.portal h2{font-size:clamp(46px,6vw,98px)}
+/* paredão: capa e legendas ocupam o mesmo lugar; as fichas ficam embaixo */
+.vivo #projetos .st{display:grid;padding:0}.vivo .itens{display:contents}
+.vivo .capa,.vivo .it{grid-area:1/1;align-self:end}
+.vivo .st h2{font-size:clamp(44px,5.6vw,92px)}.vivo .it h3{font-size:clamp(38px,4.2vw,66px)}
+.vivo .it:not(.vis) :is(a,button){visibility:hidden}
+.vivo #projetos .st.tem .capa :is(.ln>span,.fd){opacity:0;transform:none;transition:opacity .15s}
+.vivo #projetos .it:not(.vis) :is(.ln>span,.fd),.vivo #projetos .st:not(.vis) .it :is(.ln>span,.fd){opacity:0;transform:translateY(14px);filter:none;transition:opacity .15s}
+.vivo .it.vis .ln>span,.vivo .it.vis .fd{transition-duration:.45s;transition-delay:calc(var(--i,0)*45ms)}
+.vivo .fichas{grid-area:2/1;display:flex;flex-wrap:wrap;gap:0 18px;margin-top:26px}
+.fichas button{min-height:36px;padding:0;font-size:15px;font-weight:600;color:rgba(255,255,255,.62);text-shadow:0 1px 12px #000}
+.fichas button:hover{color:#fff}.fichas [aria-pressed=true]{color:#FF8A4E}
+.fichas .todos{color:#FFC9AC;visibility:hidden}.st.vis.focado .todos{visibility:visible}
+.vivo .st:not(.focado) .todos{visibility:hidden!important}
 .vivo .st img{display:none}
 .vivo .st.vis a,.vivo .st.vis button{pointer-events:auto}.vivo .st:not(.vis) :is(a,button){visibility:hidden}
 .vivo .st h3{text-shadow:0 2px 30px #000}.vivo .st p{text-shadow:0 1px 14px #000}
 .vivo #processo .st{width:min(44vw,600px)}.vivo #processo h3{font-size:clamp(44px,6.4vw,104px)}
 .vivo:not([data-cena=pista]) .vinheta{opacity:0}
 .vivo .vinheta{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 20%)}
-
-/* mapa da pista */
-.vivo .mapa{display:block;position:absolute;left:var(--pad);right:var(--pad);bottom:14px;opacity:0;transition:opacity .5s;pointer-events:none}
-.vivo[data-cena=pista] .mapa{opacity:1;pointer-events:auto}
-.mapa input{--k:0;-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;cursor:grab}
-.mapa input::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--hot) calc(var(--k)*100%),rgba(255,255,255,.2) 0)}
-.mapa input::-moz-range-track{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--hot) calc(var(--k)*100%),rgba(255,255,255,.2) 0)}
-.mapa input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:10px;margin-top:-4px;border-radius:6px;background:#FFD9C4;box-shadow:0 0 18px 3px var(--accent)}
-.mapa input::-moz-range-thumb{width:26px;height:10px;border:0;border-radius:6px;background:#FFD9C4;box-shadow:0 0 18px 3px var(--accent)}
 
 /* ---------- sobre ---------- */
 #sobre{position:relative;background:rgba(0,0,0,.996);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,110px);align-items:start;padding:clamp(100px,17vh,190px) var(--pad)}
@@ -149,11 +152,17 @@ dialog video{display:block;max-width:94vw;max-height:82vh;border-radius:14px;box
   .cap p{margin-top:16px;font-size:16px}.row{margin-top:22px}
   .vivo .shade{background:linear-gradient(0deg,#000 22%,rgba(0,0,0,.7) 42%,transparent 62%)}
   .vivo .vinheta{background:linear-gradient(0deg,#000 16%,rgba(0,0,0,.72) 34%,transparent 52%)}
-  .vivo .st,.vivo .st.esq,.vivo .st.dir,.vivo .st.portal,.vivo #processo .st{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:76px;translate:none}
-  .vivo #processo .st{bottom:15vh}
+  .vivo .st,.vivo .st.esq,.vivo .st.dir,.vivo #processo .st{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:76px;translate:none}
+  .vivo #processo .st{bottom:15vh}.vivo #projetos .st{bottom:18px}
+  .vivo .fichas{margin-top:8px;gap:0}.fichas [data-ir]{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}.fichas .todos{min-height:44px}
   .st p{margin-top:8px;font-size:16px;line-height:1.45}.st .btn{margin-top:16px}
   #sobre{grid-template-columns:minmax(0,1fr)}.foto{position:relative;top:0}.foto svg{max-height:56vh}
   .cols{grid-template-columns:2fr 3fr;gap:36px 20px}.cols p{grid-column:1/-1}
   #contato .pin{align-items:flex-end}.fim{padding-bottom:9vh}
+}
+/* tela baixinha (celular deitado): a lista em texto sai de cena, sobra só o "Ver todos" */
+@media(max-height:560px) and (min-aspect-ratio:1/1){
+  .vivo .st h2,.vivo .it h3{font-size:32px}.st p{margin-top:6px;font-size:15px}.st .mil{font-size:24px;margin-top:8px}.st .btn{margin-top:10px;min-height:40px}
+  .vivo .fichas{margin-top:4px}.fichas [data-ir]{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
