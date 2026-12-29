@@ -17,13 +17,17 @@ $("#fecha").onclick = () => dlg.close(); dlg.addEventListener("close", () => { f
 /* citação: palavra por palavra */
 const voz = $("#voz blockquote"); voz.innerHTML = ""; const palavras = voz.dataset.t.split(" ").map((w, i) => { const s = document.createElement("span"); s.textContent = w; if (i) voz.append(" "); voz.append(s); return s; });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" }); $$(".rv").forEach(e => io.observe(e));
-const traj = $("#traj"), menor = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const porta = $("#porta"), batente = $(".batente"), menor = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function leve() {
   const vh = innerHeight, r = voz.getBoundingClientRect(), k = menor ? 1 : clamp((vh * .82 - r.top) / (r.height + vh * .28)), n = Math.round(k * palavras.length); palavras.forEach((s, i) => s.classList.toggle("ac", i < n));
-  const t = traj.getBoundingClientRect(); const o = $("#voz").getBoundingClientRect(); root.classList.toggle("claro", o.top < 50 && o.bottom > 50);
-  traj.style.setProperty("--p", menor ? 1 : clamp((vh * .7 - t.top) / t.height));
+  const t = batente.getBoundingClientRect(), o = $("#voz").getBoundingClientRect(); root.classList.toggle("claro", o.top < 50 && o.bottom > 50);
+  if (!menor) batente.style.setProperty("--a", (.12 + .74 * ss(vh * .95, vh * .2, t.top)).toFixed(3));
 }
 addEventListener("scroll", leve, { passive: true }); addEventListener("resize", leve); leve();
+
+/* a porta: abre conforme chega perto; clicar entra por ela */
+$$("a.entra").forEach(a => a.addEventListener("click", e => { if (menor || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); porta.classList.add("entrando"); setTimeout(() => location.href = a.href, 720); }));
+addEventListener("pageshow", () => porta.classList.remove("entrando"));
 
 if (root.classList.contains("vivo")) try { liga(); } catch (e) { console.error(e); desliga(); }
 function desliga() { root.classList.remove("vivo", "intro"); root.classList.add("on"); }

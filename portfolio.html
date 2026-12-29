@@ -1,276 +1,128 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Portfólio · Daniel Honorato · HONOR</title>
-<meta name="description" content="Portfólio de Daniel Honorato — projetos entregues em sites, apps e sistemas e conteúdos com IA." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-<link rel="stylesheet" href="gallery.css" />
-<link rel="stylesheet" href="portfolio.css" />
+<meta charset="utf-8">
+<title>Daniel Honorato · Portfólio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfólio de Daniel Honorato, desenvolvedor de software e inteligência artificial. Sites, apps, sistemas e conteúdos com IA em cima de uma mesa 3D: pode mexer em tudo.">
+<meta property="og:title" content="Daniel Honorato · Portfólio">
+<meta property="og:description" content="Sites, apps, sistemas e conteúdos com IA. Entra aí, a luz acende.">
+<meta property="og:image" content="https://danihono.github.io/honor/assets/quarto/capa.jpg">
+<meta property="og:url" content="https://danihono.github.io/honor/portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071413">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="quarto.css">
+<script>
+/* a página nasce legível (a lista); só vira a mesa em 3D se der conta */
+(function(h){var ok=false;try{ok=!matchMedia("(prefers-reduced-motion: reduce)").matches&&!!document.createElement("canvas").getContext("webgl2")}catch(e){}
+h.className=ok?"vivo intro":"";if(ok)setTimeout(function(){if(!window.quartoOK)h.className=""},12000)})(document.documentElement);
+</script>
 </head>
 <body>
-
-<header class="gx-head">
-  <div class="wrap gx-head-in">
-    <a class="gx-back" href="index.html">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      Voltar ao site
-    </a>
-    <a class="gx-logo" href="index.html" aria-label="HONOR — página inicial"><img src="assets/logo-full.png" alt="HONOR" /></a>
-    <a class="btn btn-fill gx-cta" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Fale comigo <span class="ar">&rarr;</span></a>
+<nav aria-label="Principal">
+  <a class="eu" href="#mesa">Daniel Honorato</a>
+  <div><button id="luz" type="button" aria-pressed="true">Apagar a luz</button><a href="#lista" class="so">Ver em lista</a><a class="btn" href="https://wa.me/5519984487271?text=Oi%20Daniel%21%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener">Falar comigo</a></div>
+</nav>
+<main>
+<header id="mesa">
+  <div class="pin">
+    <canvas id="gl" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
+    <section class="st inicio" data-i="0">
+      <h1>Daniel Honorato</h1>
+      <p class="papel">Desenvolvedor de software e inteligência artificial</p>
+      <p>Esta é a minha mesa. Cada coisa em cima dela é um projeto que eu fiz. <span class="so3d">Pode mexer em tudo.</span></p>
+      <div class="ir so3d"><a href="#lista">Ver tudo em lista</a></div>
+    </section>
+    <section class="st painel" data-i="1" data-de="sites" aria-label="Sites">
+      <h2>Sites</h2><p class="sub">Os que passam no meu monitor.</p>
+      <div class="qual" aria-live="polite"><h3></h3><p class="seg"></p><p class="txt"></p><div class="ir"></div></div>
+      <div class="passa"><button type="button" class="ant" aria-label="Anterior">←</button><span class="conta"></span><button type="button" class="prox" aria-label="Próximo">→</button></div>
+    </section>
+    <section class="st painel" data-i="2" data-de="apps" aria-label="Apps">
+      <h2>Apps</h2><p class="sub">Feitos para viver no bolso de quem usa.</p>
+      <div class="qual" aria-live="polite"><h3></h3><p class="seg"></p><p class="txt"></p><div class="ir"></div></div>
+      <div class="passa"><button type="button" class="ant" aria-label="Anterior">←</button><span class="conta"></span><button type="button" class="prox" aria-label="Próximo">→</button></div>
+    </section>
+    <section class="st painel" data-i="3" data-de="videos" aria-label="Vídeos e conteúdo">
+      <h2>Vídeos e conteúdo</h2><p class="sub">Feitos com IA, passando na TV.</p>
+      <div class="qual" aria-live="polite"><h3></h3><p class="seg"></p><p class="txt"></p><div class="ir"></div></div>
+      <div class="passa"><button type="button" class="ant" aria-label="Anterior">←</button><span class="conta"></span><button type="button" class="prox" aria-label="Próximo">→</button></div>
+    </section>
+    <section class="st painel" data-i="4" aria-label="Sobre mim">
+      <h2>Quem sou eu</h2>
+      <p>Crio sites, sistemas, apps e conteúdos com IA. Já publiquei aplicativos na App Store e no Google Play e trabalho com todo tipo de sistema, integração e cliente.</p>
+      <p>Gosto de pegar uma coisa complicada e deixar simples para quem vai usar. A inteligência artificial é a minha ferramenta para isso.</p>
+      <div class="ir"><a href="https://www.linkedin.com/in/daniel-honorato-27ba0933b/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/ia.honor/" target="_blank" rel="noopener">Instagram</a></div>
+    </section>
+    <section class="st painel fim" data-i="5" aria-label="Contato">
+      <h2>Falta o seu projeto nesta mesa.</h2>
+      <p>Me conta a ideia. Eu respondo.</p>
+      <div class="ir"><a class="btn" href="https://wa.me/5519984487271?text=Oi%20Daniel%21%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+    </section>
+    <button id="skip" type="button">Pular</button>
+    <p id="cue">Role para chegar perto</p>
+    <p id="dica" aria-hidden="true"></p>
   </div>
 </header>
 
-<main class="gx-main">
-
-  <!-- SOBRE -->
-  <section class="wrap pf-about">
-    <div class="ab-id reveal">
-      <div class="ab-photo"><img src="assets/daniel.jpg" alt="Daniel Honorato" /></div>
-      <ul class="ab-links">
-        <li><a href="https://www.linkedin.com/in/daniel-honorato-27ba0933b/" target="_blank" rel="noopener">LinkedIn <span class="ar">&nearr;</span></a></li>
-        <li><a href="https://www.instagram.com/ia.honor/" target="_blank" rel="noopener">Instagram <span class="ar">&nearr;</span></a></li>
-        <li><a href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp <span class="ar">&nearr;</span></a></li>
-      </ul>
-    </div>
-    <div class="ab-main">
-      <span class="eyebrow reveal">Portfólio</span>
-      <h1 class="h2 reveal d1">Daniel <span class="ital">Honorato.</span></h1>
-      <p class="ab-role reveal d1">Desenvolvedor de Software &amp; Inteligência Artificial</p>
-      <p class="lead reveal d2">Crio sites, sistemas, apps e conteúdos com IA. Já publiquei aplicativos na Play Store e na App Store e trabalho com todo tipo de sistema, integração e cliente. Uso inteligência artificial para facilitar o dia a dia das pessoas.</p>
-      <dl class="ab-stats reveal d3">
-        <div><dt>+30</dt><dd>projetos entregues</dd></div>
-        <div><dt>+20</dt><dd>clientes atendidos</dd></div>
-        <div><dt>2</dt><dd>continentes</dd></div>
-        <div><dt>3</dt><dd>frentes de trabalho</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- TRAJETÓRIA -->
-  <section class="wrap pf-path">
-    <div class="pa-col reveal">
-      <h2 class="pa-h">Experiência</h2>
-      <div class="pa-item">
-        <span class="pa-when">ago. 2025 — atual</span>
-        <h3>Engenheiro de software</h3>
-        <p>Follow Advisor · Meio período<br>Vinhedo, São Paulo</p>
-      </div>
-      <div class="pa-item">
-        <span class="pa-when">atual</span>
-        <h3>HONOR · Technology by HONOR</h3>
-        <p>Sites, sistemas, apps e conteúdos com IA para clientes.</p>
-      </div>
-    </div>
-    <div class="pa-col reveal d1">
-      <h2 class="pa-h">Formação</h2>
-      <div class="pa-item">
-        <span class="pa-when">2024 — 2029</span>
-        <h3>Computer Software Engineering</h3>
-        <p>Pontifícia Universidade Católica de Campinas</p>
-      </div>
-      <div class="pa-item">
-        <span class="pa-when">até o fim de 2028</span>
-        <h3>Computer Software Engineering</h3>
-        <p>Grupo Anchieta</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ESCOLHA -->
-  <section class="wrap pf-pick" id="escolha">
-    <div class="sec-head">
-      <span class="eyebrow reveal">O que você quer ver?</span>
-      <h2 class="h2 reveal d1">Escolha uma <span class="ital">frente.</span></h2>
-    </div>
-    <div class="pk-grid">
-      <a class="pk-card reveal d1" href="landing-pages.html">
-        <span class="pk-n">01</span>
-        <span class="pk-media pt-pan"><img src="assets/case-follow-advisor.png" alt="" loading="lazy" decoding="async" /></span>
-        <span class="pk-t">Sites</span>
-        <span class="pk-d">Landing pages e sites institucionais no ar, com preview real.</span>
-        <span class="pk-c"><b>09</b> projetos</span>
-        <span class="pk-go">Ver sites <b class="ar">&rarr;</b></span>
-      </a>
-      <a class="pk-card reveal d2" href="sistemas.html">
-        <span class="pk-n">02</span>
-        <span class="pk-media pt-pan"><img src="assets/app-crm.png" alt="" loading="lazy" decoding="async" /></span>
-        <span class="pk-t">Apps &amp; Sistemas</span>
-        <span class="pk-d">Plataformas sob medida, escaláveis e prontas para crescer.</span>
-        <span class="pk-c"><b>02</b> projetos</span>
-        <span class="pk-go">Ver apps e sistemas <b class="ar">&rarr;</b></span>
-      </a>
-      <a class="pk-card reveal d3" href="conteudos-ia.html">
-        <span class="pk-n">03</span>
-        <span class="pk-media">
-          <video muted loop playsinline preload="none" poster="assets/ia/level-reels.jpg" data-hover>
-            <source src="assets/ia/level-reels.webm" type="video/webm" />
-            <source src="assets/ia/level-reels.mp4" type="video/mp4" />
-          </video>
-        </span>
-        <span class="pk-t">Conteúdos com IA</span>
-        <span class="pk-d">Vídeos, reels e campanhas com estética premium.</span>
-        <span class="pk-c"><b>05</b> peças</span>
-        <span class="pk-go">Ver conteúdos <b class="ar">&rarr;</b></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ÍNDICE -->
-  <section class="wrap pf-index">
-    <div class="ix-head reveal">
-      <h2 class="h2">Projetos <span class="ital">entregues.</span></h2>
-      <div class="ix-filter" role="group" aria-label="Filtrar por frente">
-        <button type="button" class="is-on" data-f="all">Todos</button>
-        <button type="button" data-f="Site">Sites</button>
-        <button type="button" data-f="App">Apps &amp; Sistemas</button>
-        <button type="button" data-f="IA">Conteúdos com IA</button>
-      </div>
-    </div>
-    <div class="pj-list reveal d1" id="pjList">
-      <a class="pj-row" href="landing-pages.html" data-cat="Site">
-        <span class="pj-n">01</span>
-        <span class="pj-name">Follow Advisor</span>
-        <span class="pj-type">Consultoria</span>
-        <span class="pj-cat">Sites</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="landing-pages.html" data-cat="Site">
-        <span class="pj-n">02</span>
-        <span class="pj-name">Level Jiu-Jitsu</span>
-        <span class="pj-type">Academia</span>
-        <span class="pj-cat">Sites</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="landing-pages.html" data-cat="Site">
-        <span class="pj-n">03</span>
-        <span class="pj-name">Travessia · FollowLabs</span>
-        <span class="pj-type">Plataforma</span>
-        <span class="pj-cat">Sites</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="landing-pages.html" data-cat="Site">
-        <span class="pj-n">04</span>
-        <span class="pj-name">Karmel</span>
-        <span class="pj-type">Gastronomia</span>
-        <span class="pj-cat">Sites</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="landing-pages.html" data-cat="Site">
-        <span class="pj-n">05</span>
-        <span class="pj-name">Espaço Serrano</span>
-        <span class="pj-type">Esporte</span>
-        <span class="pj-cat">Sites</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="landing-pages.html" data-cat="Site">
-        <span class="pj-n">06</span>
-        <span class="pj-name">NutrIA</span>
-        <span class="pj-type">Startup · IA</span>
-        <span class="pj-cat">Sites</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="landing-pages.html" data-cat="Site">
-        <span class="pj-n">07</span>
-        <span class="pj-name">WON-HYO Taekwondo Club</span>
-        <span class="pj-type">Academia</span>
-        <span class="pj-cat">Sites</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="landing-pages.html" data-cat="Site">
-        <span class="pj-n">08</span>
-        <span class="pj-name">Alterosa MK</span>
-        <span class="pj-type">Indústria</span>
-        <span class="pj-cat">Sites</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="landing-pages.html" data-cat="Site">
-        <span class="pj-n">09</span>
-        <span class="pj-name">Nubank · Conceito</span>
-        <span class="pj-type">Conceito</span>
-        <span class="pj-cat">Sites</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="sistemas.html" data-cat="App">
-        <span class="pj-n">10</span>
-        <span class="pj-name">Bolão · App de palpites</span>
-        <span class="pj-type">Web App</span>
-        <span class="pj-cat">Apps &amp; Sistemas</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="sistemas.html" data-cat="App">
-        <span class="pj-n">11</span>
-        <span class="pj-name">Level · App do aluno</span>
-        <span class="pj-type">Área do aluno</span>
-        <span class="pj-cat">Apps &amp; Sistemas</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="conteudos-ia.html" data-cat="IA">
-        <span class="pj-n">12</span>
-        <span class="pj-name">Comercial HONOR</span>
-        <span class="pj-type">Vídeo 16:9</span>
-        <span class="pj-cat">Conteúdos com IA</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="conteudos-ia.html" data-cat="IA">
-        <span class="pj-n">13</span>
-        <span class="pj-name">Follow Advisor · Motion</span>
-        <span class="pj-type">Vídeo 16:9</span>
-        <span class="pj-cat">Conteúdos com IA</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="conteudos-ia.html" data-cat="IA">
-        <span class="pj-n">14</span>
-        <span class="pj-name">Travessia · Institucional</span>
-        <span class="pj-type">Vídeo 16:9</span>
-        <span class="pj-cat">Conteúdos com IA</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="conteudos-ia.html" data-cat="IA">
-        <span class="pj-n">15</span>
-        <span class="pj-name">Level · Reels</span>
-        <span class="pj-type">Reels 9:16</span>
-        <span class="pj-cat">Conteúdos com IA</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="pj-row" href="conteudos-ia.html" data-cat="IA">
-        <span class="pj-n">16</span>
-        <span class="pj-name">Fera Rugi · Reels</span>
-        <span class="pj-type">Reels 9:16</span>
-        <span class="pj-cat">Conteúdos com IA</span>
-        <span class="pj-ar ar" aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
-  </section>
-
-  <div class="wrap gx-foot-cta reveal">
-    <h2>Vamos colocar o seu projeto <span class="ital">nesta lista?</span></h2>
-    <a class="btn btn-fill" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar no WhatsApp <span class="ar">&rarr;</span></a>
-    <a class="gx-phone" href="https://wa.me/5519984487271?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20HONOR%20e%20gostaria%20de%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener">(19) 98448-7271</a>
+<section id="lista">
+  <div class="cab"><h2>Tudo em uma lista</h2><p>Para quem está com pressa: o que é, para que serve e o link.</p></div>
+  <div class="grupo"><h3>Sites</h3>
+    <ul id="sites">
+      <li data-nome="Neon em 3D" data-tela="assets/tela/neon.webp"><img class="" src="assets/tela/neon.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Neon em 3D</h4><p class="seg">Imersivo</p><p>O site da HONOR: uma cena 3D ao vivo em que o scroll anda com a câmera e acende a luz.</p></div><div class="ir"><a href="./">Abrir o site</a></div></li>
+      <li data-nome="Passeio em 3D" data-tela="assets/tela/casa.webp"><img class="" src="assets/tela/casa.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Passeio em 3D</h4><p class="seg">Arquitetura e imóveis</p><p>A casa inteira modelada no navegador. O visitante passeia por ela antes de existir.</p></div><div class="ir"></div></li>
+      <li data-nome="Produto em cena" data-tela="assets/tela/gela.webp"><img class="" src="assets/tela/gela.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Produto em cena</h4><p class="seg">Lançamento</p><p>O produto gira, abre e se apresenta sozinho conforme a pessoa rola a página.</p></div><div class="ir"><a href="https://danihono.github.io/gelabox/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+      <li data-nome="Cinema de marca" data-tela="assets/tela/level.webp"><img class="" src="assets/tela/level.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Cinema de marca</h4><p class="seg">Academia <b>+120k visitantes gerados</b></p><p>Landing page imersiva, com cara de abertura de filme e caminho curto até a aula experimental.</p></div><div class="ir"><a href="https://www.leveljiujitsu.com.br/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+      <li data-nome="Hero em vídeo" data-tela="assets/tela/karmel.webp"><img class="" src="assets/tela/karmel.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Hero em vídeo</h4><p class="seg">Gastronomia</p><p>Vídeo que dá fome na primeira tela, sabores da semana e monte o seu.</p></div><div class="ir"><a href="https://danihono.github.io/Karmel/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+      <li data-nome="Vista explodida" data-tela="assets/tela/alterosa-mk.webp"><img class="" src="assets/tela/alterosa-mk.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Vista explodida</h4><p class="seg">Indústria</p><p>O produto desmontado camada por camada, do chip à antena.</p></div><div class="ir"><a href="https://danihono.github.io/MK/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+      <li data-nome="Institucional que vende" data-tela="assets/tela/follow-advisor.webp"><img class="" src="assets/tela/follow-advisor.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Institucional que vende</h4><p class="seg">Consultoria <b>+32% conversão média</b></p><p>Serviço complexo explicado de um jeito simples, com o contato sempre por perto.</p></div><div class="ir"><a href="https://www.followadvisor.com/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+      <li data-nome="Plataforma premium" data-tela="assets/tela/travessia.webp"><img class="" src="assets/tela/travessia.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Plataforma premium</h4><p class="seg">Software <b>+45 projetos entregues</b></p><p>Landing page para produto de governança, compliance e qualidade.</p></div><div class="ir"><a href="https://travessia.solutions/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+      <li data-nome="Startup de IA" data-tela="assets/tela/nutria.webp"><img class="" src="assets/tela/nutria.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Startup de IA</h4><p class="seg">Saúde e alimentação</p><p>Produto novo apresentado na prática: plano sob medida e análise do prato por foto.</p></div><div class="ir"><a href="https://danihono.github.io/NutrIA/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+      <li data-nome="Reserva e agenda" data-tela="assets/tela/serrano.webp"><img class="" src="assets/tela/serrano.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Reserva e agenda</h4><p class="seg">Esporte</p><p>Quadras, modalidades e agendamento de aula sem sair da página.</p></div><div class="ir"><a href="https://danihono.github.io/Serrano/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+      <li data-nome="Tradição e história" data-tela="assets/tela/wonhyo.webp"><img class="" src="assets/tela/wonhyo.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Tradição e história</h4><p class="seg">Clube e artes marciais</p><p>Filosofia, espaço e aula experimental, no ritmo de quem respeita a tradição.</p></div><div class="ir"><a href="https://danihono.github.io/WonHyu/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+      <li data-nome="Redesign conceito" data-tela="assets/tela/nubank.webp"><img class="" src="assets/tela/nubank.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Redesign conceito</h4><p class="seg">Exercício da HONOR</p><p>Uma marca conhecida repensada do zero. Projeto conceito: não é site oficial nem trabalho de cliente.</p></div><div class="ir"><a href="https://danihono.github.io/nubank/" target="_blank" rel="noopener">Abrir o site</a></div></li>
+    </ul>
   </div>
+  <div class="grupo"><h3>Apps e sistemas</h3>
+    <ul id="apps">
+      <li data-nome="App da Level" data-tela="assets/tela/lv-inicio.webp" data-telas="assets/tela/lv-evolucao.webp,assets/tela/lv-prof.webp"><img class="alto" src="assets/tela/lv-inicio.webp" alt="" loading="lazy" width="640" height="1387"><div><h4>App da Level</h4><p class="seg">Meu melhor projeto <b>+500 usuários</b></p><p>A academia de Jiu-Jitsu inteira no bolso, do primeiro treino à faixa preta.</p></div><div class="ir"><a href="https://apps.apple.com/br/app/level-jiu-jitsu/id6806887735" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.leveljiujitsu.app" target="_blank" rel="noopener">Google Play</a></div></li>
+      <li data-nome="Check-in por QR" data-tela="assets/tela/lv-checkin.webp" data-telas="assets/tela/lv-aulas.webp,assets/tela/lv-perfil.webp"><img class="alto" src="assets/tela/lv-checkin.webp" alt="" loading="lazy" width="640" height="1387"><div><h4>Check-in por QR</h4><p class="seg">App da Level</p><p>O aluno aponta a câmera na entrada e a presença já conta para o próximo grau. A agenda mostra as aulas do dia e quem vai.</p></div><div class="ir"></div></li>
+      <li data-nome="Cada faixa conta" data-tela="assets/tela/lv-faixa.webp" data-telas="assets/tela/lv-evolucao.webp,assets/tela/lv-learning.webp"><img class="alto" src="assets/tela/lv-faixa.webp" alt="" loading="lazy" width="640" height="1387"><div><h4>Cada faixa conta</h4><p class="seg">App da Level <b>+19% retenção</b></p><p>Evolução aula por aula, festa na troca de faixa pronta para os Stories e trilhas de vídeo para estudar em casa.</p></div><div class="ir"></div></li>
+      <li data-nome="O professor no controle" data-tela="assets/tela/lv-prof.webp" data-telas="assets/tela/lv-ranking.webp,assets/tela/lv-academia.webp"><img class="alto" src="assets/tela/lv-prof.webp" alt="" loading="lazy" width="640" height="1387"><div><h4>O professor no controle</h4><p class="seg">App da Level</p><p>Check-ins da semana, alunos sumidos, quem está pronto para graduar e ranking de presença por unidade.</p></div><div class="ir"></div></li>
+      <li data-nome="Estudar em casa" data-tela="assets/tela/lv-learning.webp" data-telas="assets/tela/lv-evolucao.webp,assets/tela/lv-perfil.webp"><img class="alto" src="assets/tela/lv-learning.webp" alt="" loading="lazy" width="640" height="1387"><div><h4>Estudar em casa</h4><p class="seg">App da Level</p><p>Trilhas de vídeo e quiz para continuar evoluindo fora do tatame, sempre de onde parou.</p></div><div class="ir"></div></li>
+      <li data-nome="Partiu" data-tela="assets/tela/pa-roteiro.webp" data-telas="assets/tela/pa-lugar.webp,assets/tela/pa-gastos.webp"><img class="alto" src="assets/tela/pa-roteiro.webp" alt="" loading="lazy" width="640" height="1387"><div><h4>Partiu</h4><p class="seg">Roteiro de viagens</p><p>O dia em linha do tempo, com horário, foto e a linha certa do metrô. Lugares, mapa e gastos divididos, até sem internet.</p></div><div class="ir"></div></li>
+      <li data-nome="Bolão" data-tela="assets/tela/bo-ranking.webp" data-telas="assets/tela/bo-rodada.webp,assets/tela/bo-stats.webp"><img class="alto" src="assets/tela/bo-ranking.webp" alt="" loading="lazy" width="640" height="1387"><div><h4>Bolão</h4><p class="seg">App de palpites <b>+28% engajamento</b></p><p>Palpites por rodada, ranking ao vivo, pontuação automática e uma central de curiosidades para zoar os amigos.</p></div><div class="ir"></div></li>
+    </ul>
+  </div>
+  <div class="grupo"><h3>Vídeos e conteúdo</h3>
+    <ul id="videos">
+      <li data-nome="Comercial HONOR" data-tela="assets/ia/honor-comercial.jpg" data-video="assets/ia/honor-comercial.mp4"><img class="" src="assets/ia/honor-comercial.jpg" alt="" loading="lazy" width="1280" height="760"><div><h4>Comercial HONOR</h4><p class="seg">20 segundos</p><p>Filme institucional da marca, criado com IA.</p></div><div class="ir"><button type="button" data-assistir>Assistir</button></div></li>
+      <li data-nome="O caminho do pH" data-tela="assets/ia/ave-ph.jpg" data-video="assets/ia/ave-ph.mp4" data-inicio="6"><img class="" src="assets/ia/ave-ph.jpg" alt="" loading="lazy" width="1280" height="760"><div><h4>O caminho do pH</h4><p class="seg">Conteúdo técnico, 46 segundos</p><p>Animação científica em 3D: como o pH muda ao longo da digestão do frango de corte.</p></div><div class="ir"><button type="button" data-assistir>Assistir</button></div></li>
+      <li data-nome="Mapa de pH interativo" data-tela="assets/tela/ave.webp"><img class="" src="assets/tela/ave.webp" alt="" loading="lazy" width="1280" height="760"><div><h4>Mapa de pH interativo</h4><p class="seg">Conteúdo técnico</p><p>O mesmo estudo para explorar com a mão: gire a ave, toque em cada órgão e simule a digestão.</p></div><div class="ir"><a href="https://claude.ai/artifact/8EPYVWSaF9xba1fY38mfc4" target="_blank" rel="noopener">Abrir o interativo</a></div></li>
+      <li data-nome="Level, reels" data-tela="assets/ia/level-reels.jpg" data-video="assets/ia/level-reels.mp4" data-reels><img class="alto" src="assets/ia/level-reels.jpg" alt="" loading="lazy" width="640" height="1387"><div><h4>Level, reels</h4><p class="seg">40 segundos</p><p>Reels para a academia de Jiu-Jitsu, pensados para retenção.</p></div><div class="ir"><button type="button" data-assistir>Assistir</button></div></li>
+      <li data-nome="Travessia" data-tela="assets/ia/travessia.jpg" data-video="assets/ia/travessia.mp4"><img class="" src="assets/ia/travessia.jpg" alt="" loading="lazy" width="1280" height="760"><div><h4>Travessia</h4><p class="seg">1 minuto e 8</p><p>Vídeo institucional da plataforma de governança e compliance.</p></div><div class="ir"><button type="button" data-assistir>Assistir</button></div></li>
+      <li data-nome="Fera Rugi" data-tela="assets/ia/fera-rugi.jpg" data-video="assets/ia/fera-rugi.mp4" data-reels><img class="alto" src="assets/ia/fera-rugi.jpg" alt="" loading="lazy" width="640" height="1387"><div><h4>Fera Rugi</h4><p class="seg">23 segundos</p><p>Reels vertical com estética premium para redes sociais.</p></div><div class="ir"><button type="button" data-assistir>Assistir</button></div></li>
+      <li data-nome="Follow Advisor" data-tela="assets/ia/follow-advisor.jpg" data-video="assets/ia/follow-advisor.mp4"><img class="" src="assets/ia/follow-advisor.jpg" alt="" loading="lazy" width="1280" height="760"><div><h4>Follow Advisor</h4><p class="seg">49 segundos</p><p>Motion de apresentação da consultoria em Qualidade e Supply-Chain.</p></div><div class="ir"><button type="button" data-assistir>Assistir</button></div></li>
+    </ul>
+  </div>
+  <div class="grupo sobre"><h3>Trajetória</h3>
+    <ol>
+      <li><b>HONOR, Technology by HONOR</b><span>Hoje</span><p>Meu estúdio: sites, sistemas, apps e conteúdos com IA para clientes.</p></li>
+      <li><b>Engenheiro de software, Follow Advisor</b><span>Desde agosto de 2025</span><p>Meio período, em Vinhedo, São Paulo.</p></li>
+      <li><b>Engenharia de Software</b><span>Em curso</span><p>Graduação.</p></li>
+    </ol>
+  </div>
+</section>
 </main>
-
-<footer class="gx-footer">
-  <div class="wrap gx-footer-in">
-    <span>&copy; 2026 HONOR · Technology by Honor</span>
-    <a href="index.html">Voltar ao site</a>
-  </div>
+<footer>
+  <p class="tchau">Bora fazer o seu?</p>
+  <div><a href="https://wa.me/5519984487271?text=Oi%20Daniel%21%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener">WhatsApp (19) 98448-7271</a><a href="mailto:danihono@icloud.com">danihono@icloud.com</a><a href="https://www.linkedin.com/in/daniel-honorato-27ba0933b/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/ia.honor/" target="_blank" rel="noopener">Instagram @ia.honor</a><a href="./">Conhecer a HONOR</a></div>
 </footer>
-
-<script src="app.js"></script>
-<script src="portfolio.js"></script>
-<script>
-(function(){
-  var btns=document.querySelectorAll(".ix-filter button"), rows=document.querySelectorAll(".pj-row");
-  btns.forEach(function(b){ b.addEventListener("click",function(){
-    btns.forEach(function(x){ x.classList.toggle("is-on", x===b); });
-    rows.forEach(function(r){ r.hidden = b.dataset.f!=="all" && r.dataset.cat!==b.dataset.f; });
-  }); });
-})();
-</script>
+<dialog id="filme" aria-label="Vídeo"><video controls playsinline></video><button id="fecha" type="button">Fechar</button></dialog>
+<script type="module" src="js/quarto.js"></script>
 </body>
 </html>
