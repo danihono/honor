@@ -11,7 +11,7 @@ nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-
 nav>*{pointer-events:auto}nav>div{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
 .eu{font-size:22px;text-decoration:none}nav .so,#luz{font-size:16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}nav .so:hover,#luz:hover{color:#ffb48c}
 nav .btn{min-height:42px;padding:0 18px;font-size:16px;white-space:nowrap}
-#luz{display:none}.vivo #luz{display:inline-flex}.vivo:is([data-parada="0"],[data-parada="5"]) .eu{opacity:0;pointer-events:none}
+#luz{display:none;padding:0 16px;border-radius:99px;background:rgba(4,14,15,.72);box-shadow:inset 0 0 0 1px rgba(243,233,218,.35)}.vivo #luz{display:inline-flex}#luz[aria-pressed="false"]{background:#f3e9da;color:#0b1b1c}#luz[aria-pressed="false"]:hover{color:#0b1b1c}.vivo:is([data-parada="0"],[data-parada="5"]) .eu{opacity:0;pointer-events:none}
 .claro nav{color:var(--tinta);background:linear-gradient(var(--creme) 62%,transparent)}.claro #luz{display:none}.claro nav .so:hover{color:var(--fogo)}
 nav .eu{transition:opacity .4s}
 
@@ -77,3 +77,4 @@ footer div{display:flex;flex-wrap:wrap;gap:4px 34px}footer a{min-height:44px;dis
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{nav,#mesa .so3d,dialog{display:none!important}#lista,footer{background:#fff;color:#000}}
 .vivo .inicio .ir{margin-top:10px}
+@media (max-width:480px){#luz{padding:0 13px;font-size:15px}.eu{font-size:19px}}

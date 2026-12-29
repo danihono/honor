@@ -70,8 +70,9 @@ function liga() {
     $("#cue").classList.toggle("vis", ph < .04 && hero.clock > INICIO + 2.4); shade.style.opacity = ph > .8 ? 1 - ss(.8, .9, ph) : "";
   }
   function frame(now) {
-    raf = requestAnimationFrame(frame); const real = (now - last) / 1000; last = now; tick(Math.min(.05, real));
+    raf = requestAnimationFrame(frame); const real = (now - last) / 1000; last = now;
     slow = cena && real > .024 && real < .3 ? slow + 1 : Math.max(0, slow - 1.5); if (slow > 45 && m.q > .45) { m.q *= .8; slow = 0; m.size(); }
+    tick(Math.min(.05, real));
   }
   const go = () => { cancelAnimationFrame(raf); if (!document.hidden && !hold) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   new ResizeObserver(() => m.size()).observe($("#gl")); addEventListener("visibilitychange", go); go();

@@ -29,9 +29,9 @@ async function liga() {
   const geo = (b, d) => { const g = new T.BufferGeometry(), p = new Uint16Array(b, 0, d.n * 3), pos = new Float32Array(d.n * 3), o1 = d.n * 6, o2 = o1 + d.n * d.u * 2; for (let i = 0; i < p.length; i++) pos[i] = d.mn[i % 3] + p[i] / 65535 * (d.mx[i % 3] - d.mn[i % 3]);
     const u = new Uint16Array(b.slice(o1, o2)), uv = new Uint16Array(d.n * 2), u2 = new Uint16Array(d.n * 2); for (let i = 0; i < d.n; i++) { uv[i * 2] = u[i * d.u]; uv[i * 2 + 1] = u[i * d.u + 1]; if (d.u > 2) { u2[i * 2] = u[i * d.u + 2]; u2[i * 2 + 1] = u[i * d.u + 3]; } }
     g.setAttribute("position", new T.BufferAttribute(pos, 3)); g.setAttribute("uv", new T.BufferAttribute(uv, 2, true)); if (d.u > 2) g.setAttribute("uv2", new T.BufferAttribute(u2, 2, true)); g.setIndex(new T.BufferAttribute(new Uint32Array(b.slice(o2)), 1)); return g; };
-  const U = { kN: { value: 0 }, kL: { value: 0 }, uT: { value: 0 } };
-  const LUZ = `uniform sampler2D tN,tL;uniform float kN,kL;vec3 abre(sampler2D t,vec2 u){vec3 c=texture2D(t,u).rgb;return c*c*c*${J.escala.toFixed(1)};}`;
-  const assado = (n, l, extra = {}, frag) => new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { ...U, tN: { value: n }, tL: { value: l }, ...extra }, vertexShader: `${extra.tP ? "attribute vec2 uvP;" : ""}varying vec2 v,v2;void main(){v=uv;v2=${extra.tP ? "uvP" : "uv"};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: "varying vec2 v,v2;" + LUZ + (frag || "void main(){gl_FragColor=vec4(kN*abre(tN,v)+kL*abre(tL,v),0.);}") });
+  const U = { kN: { value: new T.Color(0, 0, 0) }, kL: { value: 0 }, breu: { value: 0 }, uT: { value: 0 } };
+  const LUZ = `uniform sampler2D tN,tL;uniform vec3 kN;uniform float kL,breu;vec3 abre(sampler2D t,vec2 u){vec3 c=texture2D(t,u).rgb;return c*c*c*${J.escala.toFixed(1)};}vec3 noite(vec2 u){vec3 c=abre(tN,u);return kN*mix(c,min(c,c.b*vec3(.95,1.15,1.)),breu);}`;
+  const assado = (n, l, extra = {}, frag) => new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { ...U, tN: { value: n }, tL: { value: l }, ...extra }, vertexShader: `${extra.tP ? "attribute vec2 uvP;" : ""}varying vec2 v,v2;void main(){v=uv;v2=${extra.tP ? "uvP" : "uv"};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: "varying vec2 v,v2;" + LUZ + (frag || "void main(){gl_FragColor=vec4(noite(v)+kL*abre(tL,v),0.);}") });
   scene.add(new T.Mesh(geo(bS, J.sala), assado(luz[0], luz[1])), new T.Mesh(geo(bO, J.obj), assado(luz[2], luz[3])));
 
   /* ---------- papéis da parede: escritos aqui, iluminados pela luz gravada ---------- */
@@ -48,7 +48,7 @@ async function liga() {
       const x = 768 + i % 2 * 384, y = (i >> 1) * 512; c.fillStyle = n[0]; c.fillRect(x, y, 384, 512); c.save(); c.translate(x + 192, y); c.scale(1, 512 / 384); c.fillStyle = "#221d17"; c.font = `700 ${n[1].length > 9 ? 66 : 84}px Caveat`; c.fillText(n[1], 0, 150); c.font = "600 47px Caveat"; c.fillText(n[2], 0, 222, 350); c.fillText(n[3], 0, 276, 350); c.restore(); });
     pt.needsUpdate = true;
   }
-  scene.add(new T.Mesh(gP, assado(luz[2], luz[3], { tP: { value: pt } }, "uniform sampler2D tP;void main(){vec3 p=pow(texture2D(tP,v2).rgb,vec3(2.2));gl_FragColor=vec4((kN*abre(tN,v)+kL*abre(tL,v))/vec3(.72,.66,.54)*p,0.);}")));
+  scene.add(new T.Mesh(gP, assado(luz[2], luz[3], { tP: { value: pt } }, "uniform sampler2D tP;void main(){vec3 p=pow(texture2D(tP,v2).rgb,vec3(2.2));gl_FragColor=vec4((noite(v)+kL*abre(tL,v))/vec3(.72,.66,.54)*p,0.);}")));
 
   /* ---------- o que tem luz própria ---------- */
   const aceso = (cor, k) => new T.ShaderMaterial({ uniforms: { ...U, k }, vertexShader: "varying vec3 n,p;void main(){n=normalMatrix*normal;vec4 q=modelViewMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*q;}", fragmentShader: `varying vec3 n,p;uniform float k;void main(){float f=abs(dot(normalize(n),normalize(p)));gl_FragColor=vec4(mix(vec3(${cor}),vec3(4.2,2.1,1.05),pow(f,3.)*.8)*k,1.);}` });
@@ -107,14 +107,16 @@ async function liga() {
     { c: [.03, 1.72, 0], w: 2.55, h: 1.98, d: [0, .01, 1], f: [.86, .915], s: -.085, y: -.012, m: [1.2, .74, .165], mx: -.2 } ];
   const FOV = 30, tg = Math.tan(FOV * Math.PI / 360), n = PAR.length, v3 = a => new T.Vector3(...a);
   function pose(i) { const p = PAR[i], A = m.W / m.H, w = m.wide, fx = w ? p.f[0] : p.m[0], fy = w ? p.f[1] : p.m[1], d = Math.max(p.h / fy / 2 / tg, p.w / fx / 2 / tg / A); const c = v3(p.c); if (!w && p.mx) c.x += p.mx; return { c, e: c.clone().addScaledVector(v3(p.d).normalize(), d), s: w ? p.s * Math.min(1, (A - 1) / .5) : 0, y: w ? p.y || 0 : p.m[2] }; }
-  const mesa = $("#mesa"), secs = $$(".pin > .st"); let parada = -1, suave = 0, relogio = 0, luzOn = true, kL = 0, gx = 0, gy = 0, mx = 0, my = 0, pega = null, dx = 0, dy = 0, flick = 9, lit = false, hold = !!window.segura, raf = 0, last = 0, lento = 0, ocioso = 0;
+  const mesa = $("#mesa"), secs = $$(".pin > .st"); let parada = -1, suave = 0, relogio = 0, luzOn = true, kL = 0, breu = 0, gx = 0, gy = 0, mx = 0, my = 0, pega = null, dx = 0, dy = 0, flick = 9, lit = false, hold = !!window.segura, raf = 0, last = 0, lento = 0, ocioso = 0;
   const vai = (i, b = "smooth") => scrollTo({ top: mesa.offsetTop + (mesa.offsetHeight - innerHeight) * i / (n - 1), behavior: b });
   const PISCA = [[0, .07, .7], [.16, .2, .35], [.34, .42, .9], [.5, 99, 1]], INI = 2.1;
 
   function luzes(dt, q) {
-    const quer = luzOn && q < n - 1.45; if (relogio > INI && quer !== luzes.q) { luzes.q = quer; flick = quer ? 0 : 9; if (!quer) kL = 0; }
+    const quer = luzOn; if (relogio > INI && quer !== luzes.q) { luzes.q = quer; flick = quer ? 0 : 9; if (!quer) kL = 0; }
     flick += dt; if (quer && relogio > INI) { const b = PISCA.find(b => flick >= b[0] && flick < b[1]); kL = b ? b[2] : 0; }
-    const noite = ss(.35, 2, relogio); U.kL.value = kL * J.kL; U.kN.value = noite * J.kN * (1 - .25 * kL); uNeon.value = noite; uBulbo.value = kL; for (const t of telas) t.u.liga.value = ss(.5, 1.2, relogio);
+    const noite = ss(.35, 2, relogio); U.kL.value = kL * J.kL; breu += ((luzOn ? 0 : 1) - breu) * (1 - Math.exp(-dt * 13));
+    /* luz apagada: neon morto, sobra só o azul da janela e o brilho das telas */
+    const g = noite * J.kN * (1 - .25 * kL); U.breu.value = breu; U.kN.value.setRGB(g * mix(1, .42, breu), g * mix(1, .46, breu), g * mix(1, .6, breu)); uNeon.value = noite * mix(1, .006, breu); uBulbo.value = kL; for (const t of telas) t.u.liga.value = ss(.5, 1.2, relogio);
   }
   function tick(dt) {
     if (scrollY > 40 && relogio < INI) relogio = INI; relogio += dt; U.uT.value += dt;
@@ -135,7 +137,7 @@ async function liga() {
     $("#cue").classList.toggle("vis", lit && parada === 0 && relogio > 4.5);
     m.render(scene, cam, { time: U.uT.value, gain: 1 });
   }
-  function frame(now) { raf = requestAnimationFrame(frame); const real = (now - last) / 1000; last = now; if (mesa.getBoundingClientRect().bottom < 0) return; tick(Math.min(.05, real)); lento = real > .024 && real < .3 ? lento + 1 : Math.max(0, lento - 1.5); if (lento > 45 && m.q > .5) { m.q *= .8; lento = 0; m.size(); } }
+  function frame(now) { raf = requestAnimationFrame(frame); const real = (now - last) / 1000; last = now; if (mesa.getBoundingClientRect().bottom < 0) return; lento = real > .024 && real < .3 ? lento + 1 : Math.max(0, lento - 1.5); if (lento > 45 && m.q > .5) { m.q *= .8; lento = 0; m.size(); } tick(Math.min(.05, real)); }
   const go = () => { cancelAnimationFrame(raf); if (!document.hidden && !hold) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
   /* ---------- mexer nas coisas ---------- */
